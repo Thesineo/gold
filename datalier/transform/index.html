@@ -12,14 +12,80 @@
   } catch (e) {}
 })();
 </script>
-<title>Transformation - Datalier | Concave AI</title>
+<title>Data Transformation - Datalier | Concave AI</title>
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="The Transform layer cleans, validates, and prepares data before labeling begins deduplication, PII detection, schema normalization, and quality scoring, all logged.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<style>
+/* How It Works: the shared .sx split-scroll, set straight on the page background (no panel box) */
+section.pad.tr-how{padding-top:0}
+.tr-sx{margin-top:0}
+.tr-sx .sx-pin{height:min(600px,calc(100vh - 130px));min-height:500px}
+.tr-sx .sx-card{--sq:clamp(96px,calc((min(600px,100vh - 130px) - 60px) / 4),132px);column-gap:clamp(32px,4vw,72px);padding:16px 0 16px clamp(0px,2.5vw,48px);border-radius:0;background:transparent;color:var(--text)}
+.tr-sx .sx-tab{padding:8px;border-color:rgba(var(--text-rgb),0.3);color:var(--text)}
+.tr-sx .sx-tab:hover{border-color:var(--text)}
+.tr-sx .sx-tab.is-active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tr-sx .sx-tab-t{font-size:17px}
+.tr-sx .sx-tab:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.tr-sx .sx-right{display:grid;align-content:start;justify-items:end}
+.tr-sx .sx-panel{position:static;grid-area:1/1;width:min(1080px,100%);text-align:right}
+/* heading, rule and description share one right edge */
+.tr-title{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,60px);line-height:1.18;letter-spacing:-0.035em;color:var(--text)}
+.tr-title::after{content:'';display:block;width:72px;height:3px;border-radius:3px;background:var(--text);margin:32px 0 0 auto}
+.tr-desc{margin:32px 0 0 auto;max-width:920px;font-size:clamp(18px,1.75vw,27px);line-height:1.65;letter-spacing:-0.01em;color:var(--text-dim)}
+@media(max-width:900px){
+  .tr-sx .sx-pin{height:auto;min-height:0}
+  .tr-sx .sx-card{--sq:auto;grid-template-columns:minmax(0,1fr);padding:0}
+  .tr-sx .sx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tr-sx .sx-tab{width:auto;height:64px}
+  .tr-sx .sx-tab-t{font-size:12.5px}
+  .tr-sx .sx-right{min-height:0}
+  .tr-sx .sx-panel{text-align:left}
+  .tr-title::after{margin-left:0}
+  .tr-desc{margin-left:0}
+}
+/* The Foundation of Reliable AI: four equal cards on one line */
+section.pad.tr-found,section.pad.tr-ctl{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px}
+.tr-found>.sec-inner,.tr-ctl>.sec-inner{width:100%}
+.tr-found-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tr-found-card{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:340px;padding:44px 30px 32px;border-radius:20px;background:rgba(var(--text-rgb),0.055)}
+.tr-found-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.55vw,24px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.tr-found-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:1100px){.tr-found-card{padding:32px 20px 24px}}
+@media(max-width:900px){.tr-found-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-found-card{min-height:0;justify-content:flex-start;gap:20px}}
+@media(max-width:560px){.tr-found-grid{grid-template-columns:1fr}}
+/* Control built into the pipeline: six boxes wired into a central hub */
+.tr-ctl-map{display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,7vw,130px) clamp(220px,18vw,290px) clamp(48px,7vw,130px) minmax(0,1fr);align-items:stretch}
+.tr-ctl-col{display:grid;grid-template-rows:repeat(3,1fr);list-style:none;margin:0;padding:0}
+.tr-ctl-col li{display:flex;padding:7px 0}
+.tr-ctl-card{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:156px;padding:22px 28px;border-radius:20px;background:rgba(var(--text-rgb),0.055);transition:background .3s}
+.tr-ctl-card:hover{background:rgba(var(--text-rgb),0.09)}
+.tr-ctl-card::after{content:'';position:absolute;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--text)}
+.tr-ctl-left .tr-ctl-card::after{right:-4px}
+.tr-ctl-right .tr-ctl-card::after{left:-4px}
+.tr-ctl-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(17px,1.35vw,21px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.tr-ctl-card p{margin-top:8px;font-size:clamp(13.5px,.95vw,15px);line-height:1.65;color:var(--text-dim)}
+.tr-ctl-wires{display:block;width:100%;height:100%;min-height:0;contain:size}
+.tr-ctl-wires path{fill:none;stroke:rgba(var(--text-rgb),0.45);stroke-width:1.4;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;animation:trWire 1.4s linear infinite}
+@keyframes trWire{to{stroke-dashoffset:-20}}
+.tr-ctl-wires+.tr-ctl-hub+.tr-ctl-wires path{animation-direction:reverse}
+.tr-ctl-hub{align-self:center;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;border-radius:28px;background:#fff;color:var(--text);border:2px solid var(--text)}
+:root[data-theme="dark"] .tr-ctl-hub{background:var(--bg)}
+.tr-ctl-hub h2{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.28;letter-spacing:-0.025em}
+@media(max-width:1000px){
+  .tr-ctl-map{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  .tr-ctl-wires{display:none}
+  .tr-ctl-hub{order:-1;grid-column:1/-1;aspect-ratio:auto;padding:40px 24px;margin-bottom:16px}
+  .tr-ctl-col{grid-template-rows:none;grid-auto-rows:1fr;align-content:start}
+  .tr-ctl-card::after{display:none}
+}
+@media(max-width:640px){.tr-ctl-map{grid-template-columns:minmax(0,1fr)}.tr-ctl-col{grid-auto-rows:auto}}
+@media(prefers-reduced-motion:reduce){.tr-ctl-wires path{animation:none}}
+</style>
 </head>
 <body>
 
@@ -30,32 +96,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -87,9 +171,7 @@
     <div class="hero-overlay"></div>
     <div class="sec-inner layer-hero-inner">
       <div class="layer-hero-content" data-reveal="slide-left">
-        <span class="layer-hero-label">Data Layer</span>
-        <h1>Transform</h1>
-        <p class="layer-hero-sub">Clean, validate, and prepare data before labeling begins.</p>
+        <h1>Data Transformation</h1>
       </div>
     </div>
   </div>
@@ -102,73 +184,91 @@
       <div class="wwd-feature-scrim" aria-hidden="true"></div>
       <div class="wwd-feature-copy">
         <span class="sec-eyebrow">What It Does</span>
-        <p class="lead-text">Transform converts unstructured, ingestion-stage data into production-ready intelligence assets. A fully configurable processing pipeline executes automated data cleansing, deduplication, PII redaction, schema normalization, and multimodal feature extraction across all records rectifying structural anomalies without data loss. Every operational step maintains complete auditability through delta metrics, generating a unified data health score that persists across downstream workflows and auto-populates the lineage report the moment the dataset reaches readiness.</p>
+        <p class="lead-text">Transform turns raw, unstructured data into clean, consistent and protected datasets, without ever putting the original at risk. Datalier reads your data, recommends the steps it needs, and runs every pipeline as a full trial before a single change is applied. Validation, de-duplication, personal-data protection and file standardization run across every modality, with each step reviewed, approved and recorded.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
+<section class="pad tr-how" aria-label="How Data Transformation works: look, build, review, run">
+  <div class="sec-inner">
+    <div class="sx tr-sx">
+      <div class="sx-pin">
+        <div class="sx-card">
+          <div class="sx-left">
+            <div class="sx-tabs" role="tablist" aria-label="Stages">
+              <button type="button" class="sx-tab" role="tab" id="trTab0" aria-controls="trPanel0" aria-selected="false"><span class="sx-tab-t">Look</span></button>
+              <button type="button" class="sx-tab" role="tab" id="trTab1" aria-controls="trPanel1" aria-selected="false"><span class="sx-tab-t">Build</span></button>
+              <button type="button" class="sx-tab" role="tab" id="trTab2" aria-controls="trPanel2" aria-selected="false"><span class="sx-tab-t">Review</span></button>
+              <button type="button" class="sx-tab" role="tab" id="trTab3" aria-controls="trPanel3" aria-selected="false"><span class="sx-tab-t">Run</span></button>
+            </div>
+          </div>
+          <div class="sx-right">
+            <div class="sx-panel" role="tabpanel" id="trPanel0" aria-labelledby="trTab0">
+              <h3 class="tr-title">Know your data before you touch it</h3>
+              <p class="tr-desc">Datalier profiles your data the moment it arrives, from rows and columns to the nature of every field, and surfaces issues automatically. This stage is entirely read-only, so problems are caught at the outset, not weeks later inside a failing model.</p>
+            </div>
+            <div class="sx-panel" role="tabpanel" id="trPanel1" aria-labelledby="trTab1">
+              <h3 class="tr-title">It engineers &amp; builds robust cleansing pipelines</h3>
+              <p class="tr-desc">Datalier recommends a pipeline built from your actual rows and files and explains every step. Start from it, adopt a proven template or design your own. Any step that can remove data is flagged from the start.</p>
+            </div>
+            <div class="sx-panel" role="tabpanel" id="trPanel2" aria-labelledby="trTab2">
+              <h3 class="tr-title">Nothing changes until you say so</h3>
+              <p class="tr-desc">Every pipeline first runs as a full trial across the entire dataset, showing rows kept and removed, values altered and the effect of each step. Nothing is committed until you approve it.</p>
+            </div>
+            <div class="sx-panel" role="tabpanel" id="trPanel3" aria-labelledby="trTab3">
+              <h3 class="tr-title">Apply once. Automate from then on.</h3>
+              <p class="tr-desc">Get a clean dataset while the original stays fully preserved, then schedule the pipeline to run as new data arrives. It never overwrites labeled work and pauses for approval before removing data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad tr-found">
   <div class="sec-inner">
     <div class="center-head" data-reveal>
-      <h2 class="sec-title">Operations</h2>
+      <h2 class="sec-title">The Foundation of Reliable AI</h2>
     </div>
+    <div class="tr-found-grid" data-reveal>
+      <article class="tr-found-card">
+        <h3>Contained at Source</h3>
+        <p>Anomalies are intercepted and resolved at ingestion, before they propagate into the data, models and decisions that depend on them.</p>
+      </article>
+      <article class="tr-found-card">
+        <h3>Self-Sustaining Quality</h3>
+        <p>Recommended pipelines and scheduled execution keep incoming data continuously conformant, turning data quality from periodic remediation into a permanent operating state.</p>
+      </article>
+      <article class="tr-found-card">
+        <h3>Foundation-Grade Data</h3>
+        <p>Every dataset leaves the Transform layer clean, coherent and structurally sound, a dependable foundation for every operation that follows, not a hidden liability.</p>
+      </article>
+      <article class="tr-found-card">
+        <h3>Private by Default</h3>
+        <p>Personal and sensitive information is detected and protected before it is shared or reused, minimizing exposure and keeping privacy obligations intact across the enterprise.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <div class="recipe-grid recipe-grid-elevated">
-      <div class="recipe-card" data-reveal="zoom">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
-        <div class="recipe-card-title">Validate</div>
-        <div class="recipe-card-body">Checks every record against the expected schema missing fields, null values, malformed rows, and type mismatches across every column.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2"/><path d="M9 15v2a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></div>
-        <div class="recipe-card-title">Deduplicate</div>
-        <div class="recipe-card-body">Removes exact-match duplicates via content hashing while semantic near-duplicate clustering catches the rest.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/></svg></div>
-        <div class="recipe-card-title">PII Detection</div>
-        <div class="recipe-card-body">Scans every text field for personal data names, emails, phone numbers, credit cards, addresses, national IDs before it reaches a labeler.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2 2M15.7 15.7l2 2M6.3 17.7l2-2M15.7 8.3l2-2"/></svg></div>
-        <div class="recipe-card-title">LLM Schema Normalize</div>
-        <div class="recipe-card-body">An LLM reconciles messy or inconsistent field names, date formats, and free-text values into one clean schema.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5l8 4.5 8-4.5"/></svg></div>
-        <div class="recipe-card-title">Semantic Clustering</div>
-        <div class="recipe-card-body">Embeds every record with a sentence model and clusters near-duplicates, removing what hashing alone would miss.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3V15.7M6 12h6a4 4 0 0 0 4-4"/></svg></div>
-        <div class="recipe-card-title">Confidence Routing</div>
-        <div class="recipe-card-body">A zero-shot classifier scores every row. High-confidence rows auto-label, uncertain rows route to human review.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/></svg></div>
-        <div class="recipe-card-title">OCR Extraction</div>
-        <div class="recipe-card-body">Runs OCR across scanned PDFs and images, extracting structured text before labeling begins.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 20.5v-3M9 20.5h6"/></svg></div>
-        <div class="recipe-card-title">Speech-to-Text Cleanup</div>
-        <div class="recipe-card-body">Normalizes transcripts for punctuation, capitalization, speaker diarization, and confidence filtering.</div>
-      </div>
-      <div class="recipe-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="recipe-card-canvas" aria-hidden="true"></canvas>
-        <div class="recipe-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5l5-5M8 11.7a3.7 3.7 0 0 1 0-5.2l1.8-1.8a3.7 3.7 0 0 1 5.2 5.2l-.9.9M16 12.3a3.7 3.7 0 0 1 0 5.2l-1.8 1.8a3.7 3.7 0 0 1-5.2-5.2l.9-.9"/></svg></div>
-        <div class="recipe-card-title">Cross-Modal Alignment</div>
-        <div class="recipe-card-body">Links transcript segments to image frames and metadata into one aligned record, ready for multimodal training.</div>
-      </div>
+<section class="pad tr-ctl" aria-labelledby="trCtlTitle">
+  <div class="sec-inner">
+    <div class="tr-ctl-map" data-reveal>
+      <ul class="tr-ctl-col tr-ctl-left">
+        <li><div class="tr-ctl-card"><h3>Policy-Driven Rules</h3><p>Define the standards your data must meet (required fields, types, ranges, patterns, uniqueness) and decide whether each breach warns, holds data for review or stops the run.</p></div></li>
+        <li><div class="tr-ctl-card"><h3>Precision Compute</h3><p>Every operation is executed on the compute best suited to it, delivering performance at scale without unnecessary cost.</p></div></li>
+        <li><div class="tr-ctl-card"><h3>Connected at the Source</h3><p>Transform works with data where it already lives, across cloud storage and enterprise warehouses, without disruptive migrations.</p></div></li>
+      </ul>
+      <svg class="tr-ctl-wires" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C50.0 100 50.0 300 100 300"/><path d="M0 300C50.0 300 50.0 300 100 300"/><path d="M0 500C50.0 500 50.0 300 100 300"/></svg>
+      <div class="tr-ctl-hub"><h2 id="trCtlTitle">Control built into the pipeline</h2></div>
+      <svg class="tr-ctl-wires" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M100 100C50.0 100 50.0 300 0 300"/><path d="M100 300C50.0 300 50.0 300 0 300"/><path d="M100 500C50.0 500 50.0 300 0 300"/></svg>
+      <ul class="tr-ctl-col tr-ctl-right">
+        <li><div class="tr-ctl-card"><h3>Secure by Architecture</h3><p>Sensitive data is handled under strict access controls and protected processing, aligned with enterprise security expectations.</p></div></li>
+        <li><div class="tr-ctl-card"><h3>Configurable at Every Step</h3><p>Every operation can be tuned, reordered or refined to match your data and standards, giving teams complete control over how their pipelines behave.</p></div></li>
+        <li><div class="tr-ctl-card"><h3>Adaptive to Every Modality</h3><p>Operations adapt to the data in front of them, across text, docs, images, video, audio and 3D LiDAR, so every format is prepared with the right techniques.</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -244,7 +344,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

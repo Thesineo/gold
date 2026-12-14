@@ -12,14 +12,124 @@
   } catch (e) {}
 })();
 </script>
-<title>Version & Lineage - Datalier | Concave AI</title>
+<title>Data Versioning & Lineage - Datalier | Concave AI</title>
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="The Versioning & Lineage layer freezes labeled data into immutable, hash-verified snapshots with full lineage reports, exported in the format your training framework expects.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<style>
+/* Versioning flow: data -> version -> splits -> release -> exports */
+.vx-flow{--src:clamp(108px,8vw,132px);--rel:clamp(92px,6.5vw,112px);display:grid;grid-template-columns:var(--src) minmax(56px,1fr) clamp(124px,9vw,142px) minmax(16px,.18fr) clamp(264px,18vw,300px) minmax(56px,1fr) var(--rel) minmax(16px,.18fr) clamp(290px,21vw,350px);grid-template-rows:440px;align-items:stretch}
+.vx-source,.vx-release,.vx-ver,.vx-split{background:linear-gradient(180deg,transparent,var(--elevated)),var(--bg);border:1px solid rgba(var(--text-rgb),0.12);box-shadow:0 1px 2px rgba(0,0,0,0.05),0 22px 40px -26px rgba(0,0,0,0.32)}
+.vx-source,.vx-ver,.vx-split,.vx-release{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.vx-source:hover,.vx-ver:hover,.vx-split:hover,.vx-release:hover{transform:translateY(-4px);border-color:rgba(var(--text-rgb),0.4);box-shadow:0 30px 48px -26px rgba(0,0,0,0.4)}
+.vx-source,.vx-release{position:relative;z-index:1;align-self:center;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:16px 10px;border-radius:16px}
+.vx-source strong,.vx-release strong{font-weight:500;font-size:14.5px;letter-spacing:-0.01em;line-height:1.3}
+.vx-col{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:0;list-style:none;margin:0;padding:0}
+.vx-col>li{display:flex;align-items:center}
+.vx-ver,.vx-split{width:100%;border-radius:16px}
+.vx-ver{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px}
+.vx-ver strong{font-weight:500;font-size:17px;letter-spacing:-0.015em;line-height:1}
+.vx-cap{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--text-dim)}
+.vx-ver .vx-cap{padding:3px 9px;border-radius:999px;border:1px solid rgba(var(--text-rgb),0.16);background:var(--bg)}
+.vx-split{padding:14px 16px}
+.vx-split-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vx-split-head strong{font-weight:600;font-size:13px;letter-spacing:-0.01em}
+.vx-split-head span{font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-dim);padding:2px 8px;border-radius:999px;background:rgba(var(--text-rgb),0.07)}
+.vx-bar{display:flex;gap:3px;height:6px;margin-top:11px}
+.vx-bar i{border-radius:6px;min-width:8px}
+.vx-split .tr{--c:#4f5fa8}.vx-split .va{--c:#2f8f8a}.vx-split .te{--c:#9a5b8f}
+.vx-bar i{background:var(--c)}
+.vx-legend{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:10px 0 0;padding:0}
+.vx-legend li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-dim);white-space:nowrap}
+.vx-legend li::before{content:'';width:8px;height:8px;border-radius:2.5px;background:var(--c)}
+.vx-legend b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.vx-wires{display:block;width:100%;height:100%;min-height:0;contain:size;overflow:visible}
+.vx-wires path{fill:none;stroke:rgba(var(--text-rgb),0.14);stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.vx-arcs{position:relative;min-width:0;--line:rgba(var(--text-rgb),0.15)}
+.vx-arcs i{position:absolute;box-sizing:border-box;border:0 solid var(--line)}
+.vx-fan i{left:calc(var(--src) / -2);right:0}
+.vx-merge i{left:0;right:calc(var(--rel) / -2)}
+/* top and bottom arcs leave the box vertically and sweep into the row */
+.vx-arcs i:nth-child(1){top:calc(100% / 6 - 1.5px);bottom:50%;border-top-width:3px}
+.vx-arcs i:nth-child(3){top:50%;bottom:calc(100% / 6 - 1.5px);border-bottom-width:3px}
+.vx-fan i:nth-child(1){border-left-width:3px;border-top-left-radius:72px}
+.vx-fan i:nth-child(3){border-left-width:3px;border-bottom-left-radius:72px}
+.vx-merge i:nth-child(1){border-right-width:3px;border-top-right-radius:72px}
+.vx-merge i:nth-child(3){border-right-width:3px;border-bottom-right-radius:72px}
+/* middle row: a straight run */
+.vx-arcs i:nth-child(2){left:0;right:0;top:calc(50% - 1.5px);border-top-width:3px}
+/* exports on a screen */
+.vx-exports{align-self:center;padding:14px;border-radius:30px;background:var(--scr-bezel);box-shadow:var(--scr-shadow)}
+.vx-screen{padding:16px 16px 18px;border-radius:18px;background:var(--scr-display);color:var(--scr-text)}
+.vx-exports-title{display:block;font-weight:600;font-size:15px;letter-spacing:-0.01em}
+.vx-screen .vx-cap{color:var(--text-dim)}
+.vx-group{margin-top:12px}
+.vx-logos{display:grid;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.vx-logos.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vx-logos li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px 9px;border-radius:12px;background:var(--scr-card);border:1px solid var(--scr-card-line);box-shadow:0 1px 4px rgba(0,0,0,0.07);text-align:center;animation:vxLive 7s ease-in-out infinite;animation-delay:calc(var(--i) * 1s)}
+.vx-logos li::after{content:'';position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:#22c55e;opacity:0;animation:vxOn 7s ease-in-out infinite;animation-delay:calc(var(--i) * 1s)}
+@keyframes vxLive{0%,16%,100%{transform:none;box-shadow:0 1px 4px rgba(0,0,0,0.07)}8%{transform:translateY(-3px);box-shadow:0 12px 20px -8px rgba(0,0,0,0.3)}}
+@keyframes vxOn{0%,16%,100%{opacity:0}8%{opacity:1}}
+.vx-logos li svg{width:24px;height:24px}
+.vx-logos li span{font-size:11px;font-weight:500;line-height:1.3}
+@media(max-width:1150px){
+  .vx-flow{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);column-gap:12px;row-gap:28px;grid-template-rows:none;max-width:620px;margin:0 auto}
+  .vx-wires,.vx-arcs{display:none}
+  .vx-source,.vx-release,.vx-exports{grid-column:1/-1;position:relative}
+  .vx-col{grid-template-rows:none;grid-auto-rows:1fr;gap:10px}
+  .vx-col>li>div{height:100%;justify-content:center}
+  .vx-col>li>.vx-split{display:flex;flex-direction:column}
+  .vx-release::before,.vx-exports::before{content:'';position:absolute;left:50%;bottom:100%;height:28px;border-left:3px solid rgba(var(--text-rgb),0.14)}
+  .vx-source:hover,.vx-ver:hover,.vx-split:hover,.vx-release:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.vx-source,.vx-ver,.vx-split,.vx-release{transition:none}.vx-logos li,.vx-logos li::after{animation:none}}
+/* Chain of Custody: six plain cards, three across */
+section.pad.coc{padding-top:24px}
+.coc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.coc-card{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:250px;padding:36px 32px 28px;border-radius:20px;background:rgba(var(--text-rgb),0.055)}
+.coc-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.55vw,24px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.coc-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:900px){.coc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coc-card{min-height:0;justify-content:flex-start;gap:18px;padding:28px 22px 24px}}
+@media(max-width:560px){.coc-grid{grid-template-columns:1fr}}
+/* Lineage explorer */
+.ln-panel{margin:0 0 72px;border:1px solid var(--border);border-radius:24px;background:var(--bg);overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,0.35)}
+.ln-kind{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+.ln-toggle{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(var(--text-rgb),0.06)}
+.ln-toggle button{font:600 12.5px 'Inter',sans-serif;color:var(--text-dim);background:transparent;border:1px solid transparent;border-radius:9px;padding:6px 13px;cursor:pointer}
+.ln-toggle button[aria-pressed="true"]{background:var(--bg);color:var(--text);border-color:var(--text)}
+.ln-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 20px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text-dim)}
+.ln-stats b{font-size:16px;color:var(--text)}
+.ln-summary{margin-left:auto;font-weight:500;color:var(--text)}
+.ln-scroll{overflow-x:auto;background:rgba(var(--text-rgb),0.03)}
+.ln-canvas{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(36px,5vw,88px);align-items:start;min-width:900px;padding:14px 24px 18px}
+.ln-edges{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ln-edges path{fill:none;stroke:rgba(var(--text-rgb),0.11);stroke-width:1.4;transition:stroke .3s}
+.ln-edges path.is-on{stroke:var(--text);stroke-width:2}
+.ln-col{display:flex;flex-direction:column;gap:7px}
+.ln-col h3{font:700 11.5px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text);padding-bottom:7px;margin-bottom:3px;border-bottom:1px solid var(--border)}
+.ln-col h3 span{color:var(--text-dim)}
+.ln-node{position:relative;z-index:1;display:block;width:100%;text-align:left;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 28px 6px 13px;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+.ln-node:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(0,0,0,0.35)}
+.ln-node:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.ln-node strong{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.ln-node .ln-meta{display:block;font-size:11.5px;color:var(--text-dim);line-height:1.4}
+.ln-node.is-linked{border-color:#c2650c;box-shadow:inset 0 0 0 1px #c2650c}
+.ln-node.is-selected{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text),0 12px 24px -14px rgba(0,0,0,0.45)}
+.ln-dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%}
+.ln-dot.ok{background:#16a34a}
+.ln-dot.run{background:#c2650c}
+@media(max-width:640px){.ln-stats{padding-left:14px;padding-right:14px}.ln-summary{margin-left:0;width:100%}.ln-toggle button{padding:7px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ln-node,.ln-edges path{transition:none}}
+/* Lineage heading sits under the diagram, then eight plain cards, four across */
+.ln-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ln-grid .coc-card{padding:32px 26px 26px}
+@media(max-width:1000px){.ln-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ln-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -30,32 +140,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -87,9 +215,7 @@
     <div class="hero-overlay"></div>
     <div class="sec-inner layer-hero-inner">
       <div class="layer-hero-content" data-reveal="slide-left">
-        <span class="layer-hero-label">Data Layer</span>
-        <h1>Versioning &amp; Lineage</h1>
-        <p class="layer-hero-sub">Immutable snapshots. Full lineage. Training-ready export.</p>
+        <h1>Data Versioning &amp; Lineage</h1>
       </div>
     </div>
   </div>
@@ -102,7 +228,7 @@
       <div class="wwd-feature-scrim" aria-hidden="true"></div>
       <div class="wwd-feature-copy">
         <span class="sec-eyebrow">What It Does</span>
-        <p class="lead-text">The versioning layer captures labeled data into immutable state snapshots, establishing a deterministic, point-in-time record of source data, labels, validation metrics, and upstream transformations. By embedding end-to-end data lineage directly into each version, every artifact remains permanently audit-ready and tamper-proof. Once committed, versions are read-only and can exclusively be exported, diffed against historical baselines, or referenced as the foundational branch for new dataset iterations.</p>
+        <p class="lead-text">Version captures every dataset as an immutable, cryptographically fingerprinted snapshot, preserving its source, labels, quality evidence and preparation history at a precise point in time. Each version carries its full lineage, tracing data from origin through every training run and model it reaches, while governance is enforced at release through approvals, signatures and retention controls. Once committed, a version can never be altered, only extended, compared or delivered, giving every model a provable, auditable foundation.</p>
       </div>
     </div>
   </div>
@@ -110,178 +236,258 @@
 
 <section class="pad" style="padding-top:0">
   <div class="sec-inner">
-    <div class="version-model-panel">
-      <div class="ver-graph compact" data-reveal="slide-left">
-        <svg class="ver-graph-svg" viewBox="0 0 400 300" preserveAspectRatio="none">
-          <path id="vgPath1" class="ver-graph-line" d="M58,150 C150,150 172,54 262,54"/>
-          <path id="vgPath2" class="ver-graph-line" d="M58,150 L262,150"/>
-          <path id="vgPath3" class="ver-graph-line" d="M58,150 C150,150 172,246 262,246"/>
-
-          <path class="ver-graph-tail" d="M262,54 L378,54"/>
-          <path class="ver-graph-tail" d="M262,150 L378,150"/>
-          <path class="ver-graph-tail" d="M262,246 L378,246"/>
-
-          <circle class="ver-graph-node-ring" cx="58" cy="150" r="11"/>
-          <circle class="ver-graph-node ver-graph-node-source" cx="58" cy="150" r="6.5"/>
-          <circle class="ver-graph-node" cx="262" cy="54" r="5"/>
-          <circle class="ver-graph-node" cx="262" cy="150" r="5"/>
-          <circle class="ver-graph-node" cx="262" cy="246" r="5"/>
-
-          <circle class="ver-graph-dot" r="3.2">
-            <animateMotion dur="4.5s" repeatCount="indefinite" begin="0s"><mpath href="#vgPath1"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.5s" repeatCount="indefinite" begin="0s"/>
-          </circle>
-          <circle class="ver-graph-dot" r="3.2">
-            <animateMotion dur="4.5s" repeatCount="indefinite" begin="0.9s"><mpath href="#vgPath2"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.5s" repeatCount="indefinite" begin="0.9s"/>
-          </circle>
-          <circle class="ver-graph-dot" r="3.2">
-            <animateMotion dur="4.5s" repeatCount="indefinite" begin="1.8s"><mpath href="#vgPath3"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.5s" repeatCount="indefinite" begin="1.8s"/>
-          </circle>
-        </svg>
-
-        <div class="ver-graph-source">
-          <span class="ver-graph-source-ver">v1.0</span>
-          <span class="ver-graph-source-label">Base Version</span>
-          <span class="ver-graph-source-hash">#a3f9c2e</span>
-        </div>
-
-        <div class="ver-graph-endpoints">
-          <div class="ver-graph-endpoint" style="top:18%">
-            <span class="version-flow-endpoint-tag">Major</span>
-            <div class="version-flow-endpoint-ver">v2.0 <span class="ver-graph-hash">#9e14bd0</span></div>
-            <div class="version-flow-endpoint-desc">Schema changes, complete re-processing.</div>
+    <div class="center-head" data-reveal><h2 class="sec-title">Version</h2></div>
+    <div class="vx-flow" data-reveal role="group" aria-label="AI-ready data is versioned as major, minor or patch, split into training, validation and test sets, released, and exported to training platforms and cloud storage">
+      <div class="vx-source"><strong>AI-Ready Data</strong></div>
+      <div class="vx-arcs vx-fan" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul class="vx-col vx-vers">
+        <li><div class="vx-ver"><span class="vx-cap">Major Version</span><strong>v1.0</strong></div></li>
+        <li><div class="vx-ver"><span class="vx-cap">Minor Version</span><strong>v1.2</strong></div></li>
+        <li><div class="vx-ver"><span class="vx-cap">Patch Version</span><strong>v1.2.1</strong></div></li>
+      </ul>
+      <svg class="vx-wires vx-link" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100"/><path d="M0 300H100"/><path d="M0 500H100"/></svg>
+      <ul class="vx-col vx-splits">
+        <li><div class="vx-split" aria-label="Major v1.0 splits: 80% training, 10% validation, 10% test">
+          <div class="vx-split-head"><strong>Splits</strong><span>v1.0</span></div>
+          <div class="vx-bar" aria-hidden="true"><i class="tr" style="flex:80"></i><i class="va" style="flex:10"></i><i class="te" style="flex:10"></i></div>
+          <ul class="vx-legend"><li class="tr">Train<b>80%</b></li><li class="va">Validation<b>10%</b></li><li class="te">Test<b>10%</b></li></ul>
+        </div></li>
+        <li><div class="vx-split" aria-label="Minor v1.2 splits: 70% training, 15% validation, 15% test">
+          <div class="vx-split-head"><strong>Splits</strong><span>v1.2</span></div>
+          <div class="vx-bar" aria-hidden="true"><i class="tr" style="flex:70"></i><i class="va" style="flex:15"></i><i class="te" style="flex:15"></i></div>
+          <ul class="vx-legend"><li class="tr">Train<b>70%</b></li><li class="va">Validation<b>15%</b></li><li class="te">Test<b>15%</b></li></ul>
+        </div></li>
+        <li><div class="vx-split" aria-label="Patch v1.2.1 splits: 90% training, 5% validation, 5% test">
+          <div class="vx-split-head"><strong>Splits</strong><span>v1.2.1</span></div>
+          <div class="vx-bar" aria-hidden="true"><i class="tr" style="flex:90"></i><i class="va" style="flex:5"></i><i class="te" style="flex:5"></i></div>
+          <ul class="vx-legend"><li class="tr">Train<b>90%</b></li><li class="va">Validation<b>5%</b></li><li class="te">Test<b>5%</b></li></ul>
+        </div></li>
+      </ul>
+      <div class="vx-arcs vx-merge" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="vx-release">
+        <strong>Release</strong>
+      </div>
+      <svg class="vx-wires vx-out" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300H100"/></svg>
+      <div class="vx-exports">
+        <div class="vx-screen">
+        <strong class="vx-exports-title">Exports</strong>
+          <div class="vx-group">
+            <span class="vx-cap">Training platforms</span>
+            <ul class="vx-logos three">
+              <li style="--i:0"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="vx-exSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4AE0A0"/><stop offset="1" stop-color="#0A7A66"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#vx-exSm)"/><path d="M32 16c-3.500-3.500-14-3-14 3.200 0 6 14.500 3.500 14.500 10.600 0 6-11.500 6.500-16 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span>SageMaker</span></li>
+              <li style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h9l7 14 7-14h9L24 42z" fill="#4285F4" stroke="#4285F4" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="11" r="5" fill="#EA4335"/><circle cx="37" cy="11" r="5" fill="#FBBC05"/><circle cx="24" cy="40" r="4.500" fill="#34A853"/></svg><span>Vertex AI</span></li>
+              <li style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 5h10v3.500h-2.200V20L36 37.500c1.200 2.200-.2 4.500-2.700 4.500H14.700c-2.500 0-3.900-2.300-2.700-4.500L21.200 20V8.500H19z" fill="#0A64C8"/><path d="M15.800 31h16.400l3.800 6.800c1 1.800-.2 4.200-2.700 4.200H14.700c-2.500 0-3.700-2.400-2.700-4.200z" fill="#50E6FF"/><circle cx="22.500" cy="26" r="1.800" fill="#fff"/><circle cx="27" cy="22" r="1.200" fill="#fff"/></svg><span>Azure ML</span></li>
+            </ul>
           </div>
-          <div class="ver-graph-endpoint" style="top:50%">
-            <span class="version-flow-endpoint-tag">Minor</span>
-            <div class="version-flow-endpoint-ver">v1.1 <span class="ver-graph-hash">#5c7a21f</span></div>
-            <div class="version-flow-endpoint-desc">New labels, corrections applied.</div>
-          </div>
-          <div class="ver-graph-endpoint" style="top:82%">
-            <span class="version-flow-endpoint-tag">Patch</span>
-            <div class="version-flow-endpoint-ver">v1.0.1 <span class="ver-graph-hash">#d081e4a</span></div>
-            <div class="version-flow-endpoint-desc">Small fixes, minor issues resolved.</div>
+          <div class="vx-group">
+            <span class="vx-cap">Cloud storage</span>
+            <ul class="vx-logos three">
+              <li style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14l4.2 25.6C16 42.2 20 43 24 43s8-.8 11.8-3.4L40 14z" fill="#E25444"/><path d="M24 15h16l-4.2 24.6C32 42.2 28 43 24 43z" fill="#B7372A"/><ellipse cx="24" cy="14" rx="16" ry="5" fill="#7B1D13"/><ellipse cx="24" cy="14" rx="12.5" ry="3.2" fill="#E25444"/><path d="M11 27c3.4 2.2 8.2 3 13 3s9.600-.8 13-3" fill="none" stroke="#7B1D13" stroke-width="1.6" opacity=".55"/></svg><span>Amazon S3</span></li>
+              <li style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="vx-upGc"><path d="M14 37a9 9 0 0 1-1.400-17.900A12.500 12.500 0 0 1 36.400 17.600 9.500 9.500 0 0 1 35 37z"/></clipPath></defs><g clip-path="url(#vx-upGc)"><rect x="0" y="0" width="24" height="28" fill="#EA4335"/><rect x="24" y="0" width="24" height="28" fill="#4285F4"/><rect x="0" y="28" width="24" height="20" fill="#FBBC05"/><rect x="24" y="28" width="24" height="20" fill="#34A853"/></g><path d="M14 37a9 9 0 0 1-1.400-17.900A12.500 12.500 0 0 1 36.400 17.600 9.500 9.500 0 0 1 35 37z" fill="#fff" transform="translate(24 29.500) scale(.56) translate(-24 -28)"/></svg><span>Google Cloud Storage</span></li>
+              <li style="--i:5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.500l18 10.500v21L24 45.500 6 35V14z" fill="#1FB6F0" stroke="#1FB6F0" stroke-width="3" stroke-linejoin="round"/><text x="24" y="23" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">10</text><text x="24" y="37" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="12" fill="#fff">01</text></svg><span>Azure Blob Storage</span></li>
+            </ul>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="version-model-copy" data-reveal="slide-right">
-        <span class="sec-eyebrow">Versioning Model</span>
-        <p class="lead-text">Semantic by design: major, minor, and patch bumps map directly to the weight of the change.</p>
-        <p class="lead-text">Every version carries its parent, its diff, and its reason for existing committed, not inferred. Branches let you test new labeling strategies against the same base data without ever touching the main line.</p>
-      </div>
+<section class="pad coc">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Chain of Custody for Data</h2>
+    </div>
+    <div class="coc-grid" data-reveal>
+      <article class="coc-card">
+        <h3>Immutable Record</h3>
+        <p>Every version is frozen and fingerprinted at the moment of commitment, so the data behind any decision can never shift beneath it and any result can be reproduced with certainty.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Uncompromised Evaluation</h3>
+        <p>Training, validation and test partitions are engineered for balance, guarded against leakage and held constant across versions, so model performance reflects reality rather than artifact.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Regulated Release</h3>
+        <p>Versions advance to release only through quality gates, explicit approval and cryptographic signature, ensuring that nothing reaches training without organizational sign-off.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Assured Delivery</h3>
+        <p>Approved datasets flow directly into training platforms, clouds and warehouses, each export verified before it is written, so models are always built on sanctioned data.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Safe Experimentation</h3>
+        <p>Branch any version to explore new labeling or data strategies, and compare it against its predecessors, without ever disturbing the approved line your models depend on.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Lifecycle Control</h3>
+        <p>Retention policies, legal holds and deprecation keep every version governed from creation to retirement, so datasets are kept, protected or retired exactly as policy demands.</p>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="pad" style="padding-top:0">
   <div class="sec-inner">
-    <div class="center-head" data-reveal>
-      <span class="sec-eyebrow">Lineage</span>
-      <h2 class="sec-title">Automated Structural Lineage Report</h2>
+    <div class="center-head" data-reveal><h2 class="sec-title">Lineage</h2></div>
+    <div class="ln-panel" id="lineage" data-reveal>
+      <div class="ln-stats"><span><b>7</b> versions</span><span><b>4</b> training runs</span><span><b>1</b> model</span><p class="ln-summary" aria-live="polite">Select any card to trace its lineage.</p>
+        <div class="ln-toggle" role="group" aria-label="Lineage direction">
+          <button type="button" data-dir="down" aria-pressed="false">What it affects</button>
+          <button type="button" data-dir="up" aria-pressed="true">Where it came from</button>
+        </div>
+      </div>
+      <div class="ln-scroll">
+        <div class="ln-canvas">
+          <svg class="ln-edges" aria-hidden="true"></svg>
+            <div class="ln-col">
+              <h3>Source <span>(1)</span></h3>
+              <button type="button" class="ln-node" data-id="src" aria-pressed="false"><span class="ln-kind">Cloud storage</span><strong>image-dataset</strong><span class="ln-meta">Imported source</span></button>
+            </div>
+            <div class="ln-col">
+              <h3>Versions <span>(7)</span></h3>
+              <button type="button" class="ln-node" data-id="v0" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.0</strong><span class="ln-meta">61 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v1" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.1</strong><span class="ln-meta">101 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v2" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.2</strong><span class="ln-meta">181 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v3" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.3</strong><span class="ln-meta">181 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v4" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.4</strong><span class="ln-meta">181 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v5" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.5</strong><span class="ln-meta">181 rows · frozen</span></button>
+              <button type="button" class="ln-node" data-id="v6" aria-pressed="false"><i class="ln-dot ok" aria-hidden="true"></i><span class="ln-kind">Version</span><strong>v1.6</strong><span class="ln-meta">181 rows · frozen</span></button>
+            </div>
+            <div class="ln-col">
+              <h3>Exports and training <span>(4)</span></h3>
+              <button type="button" class="ln-node" data-id="r0" aria-pressed="false"><i class="ln-dot run" aria-hidden="true"></i><span class="ln-kind">Training run</span><strong>Monitoring run</strong><span class="ln-meta">Production predictions</span></button>
+              <button type="button" class="ln-node" data-id="r1" aria-pressed="false"><i class="ln-dot run" aria-hidden="true"></i><span class="ln-kind">Training run</span><strong>Relabeling run 1</strong><span class="ln-meta">Predictions</span></button>
+              <button type="button" class="ln-node" data-id="r2" aria-pressed="false"><i class="ln-dot run" aria-hidden="true"></i><span class="ln-kind">Training run</span><strong>Relabeling run 2</strong><span class="ln-meta">Predictions</span></button>
+              <button type="button" class="ln-node" data-id="r3" aria-pressed="false"><i class="ln-dot run" aria-hidden="true"></i><span class="ln-kind">Training run</span><strong>Relabeling run 3</strong><span class="ln-meta">Predictions</span></button>
+            </div>
+            <div class="ln-col">
+              <h3>Delivery and models <span>(1)</span></h3>
+              <button type="button" class="ln-node" data-id="m" aria-pressed="false"><span class="ln-kind">Model</span><strong>Image classifier</strong><span class="ln-meta">In production</span></button>
+            </div>
+        </div>
+      </div>
     </div>
-    <div class="review-bento review-bento-compact">
-      <div class="review-card" data-reveal="zoom">
-        <canvas class="review-card-canvas wf-canvas" data-wf="padlock" aria-hidden="true"></canvas>
-        <span class="review-card-index">01</span>
-        <div class="review-card-title">Identity</div>
-        <div class="review-card-desc">Get dataset name, version number, SHA-256 hash, creation timestamp.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="review-card-canvas wf-canvas" data-wf="terrain" aria-hidden="true"></canvas>
-        <span class="review-card-index">02</span>
-        <div class="review-card-title">Source Provenance</div>
-        <div class="review-card-desc">Where the data originated, how it was imported, original format and row count.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="review-card-canvas wf-canvas" data-wf="factory" aria-hidden="true"></canvas>
-        <span class="review-card-index">03</span>
-        <div class="review-card-title">Transformation Chain</div>
-        <div class="review-card-desc">Every cleaning and validation step applied, with before-and-after row counts.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom">
-        <canvas class="review-card-canvas wf-canvas" data-wf="camera" aria-hidden="true"></canvas>
-        <span class="review-card-index">04</span>
-        <div class="review-card-title">Labeling History</div>
-        <div class="review-card-desc">Specifies engine used, confidence threshold, auto-label vs. review split,and correction rate.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="review-card-canvas wf-canvas" data-wf="tower" aria-hidden="true"></canvas>
-        <span class="review-card-index">05</span>
-        <div class="review-card-title">Version Changes</div>
-        <div class="review-card-desc">What differs from the previous version rows added or removed & labels changed.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="review-card-canvas wf-canvas" data-wf="spectrogram" aria-hidden="true"></canvas>
-        <span class="review-card-index">06</span>
-        <div class="review-card-title">Quality Summary</div>
-        <div class="review-card-desc">Verified agreement, calibration error, class distribution & readiness score.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom">
-        <canvas class="review-card-canvas wf-canvas" data-wf="scales" aria-hidden="true"></canvas>
-        <span class="review-card-index">07</span>
-        <div class="review-card-title">Compliance Documents</div>
-        <div class="review-card-desc">A structured regulatory evidence pack with provenance, transformations, declared limitations, and bias examination which are assembled automatically and downloadable for auditors or regulators.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="review-card-canvas wf-canvas" data-wf="airliner" aria-hidden="true"></canvas>
-        <span class="review-card-index">08</span>
-        <div class="review-card-title">Export Evidence</div>
-        <div class="review-card-desc">Where the data was sent, file checksums, export timestamp and, for a restricted dataset, who approved the export and when, recorded separately from who requested it.</div>
-      </div>
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="review-card-canvas wf-canvas" data-wf="finance" aria-hidden="true"></canvas>
-        <span class="review-card-index">09</span>
-        <div class="review-card-title">Risk Assessment</div>
-        <div class="review-card-desc">Quality warnings, detected PII, fairness gaps across a declared sensitive attribute, or coverage gaps, surfaced before training.</div>
-      </div>
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Unbroken Chain of Evidence</h2>
+    </div>
+    <div class="ln-grid" data-reveal>
+      <article class="coc-card">
+        <h3>Traceable Origin</h3>
+        <p>Every dataset carries an unbroken chain of provenance, establishing its origin, ownership and intended purpose from the very first record.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Transparent Processing</h3>
+        <p>Each transformation, labeling and correction is captured at the moment it occurs, rendering the data's entire journey fully explicable.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Trusted Quality</h3>
+        <p>Composition, representativeness and evaluation design are rigorously measured and documented, so fitness for purpose is demonstrated rather than presumed.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Human Accountability</h3>
+        <p>Every review, correction and approval is attributed to its author, establishing unambiguous stewardship across the full custody of the data.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Verifiable Integrity</h3>
+        <p>Cryptographic fingerprints, signed releases and complete version history render any alteration detectable and every outcome reproducible.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Rights &amp; Privacy Assurance</h3>
+        <p>Licensing, consent, classification and the treatment of personal data are documented in full, so every use rests on sound legal and ethical footing.</p>
+      </article>
+      <article class="coc-card">
+        <h3>End-to-End Impact</h3>
+        <p>Every export, training run and model is bound to the data that produced it, exposing the complete downstream reach of every dataset.</p>
+      </article>
+      <article class="coc-card">
+        <h3>Audit Readiness</h3>
+        <p>A signed, structured report consolidates the evidence regulators and auditors demand, while proactively surfacing open items and known limitations.</p>
+      </article>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var panel = document.getElementById('lineage');
+  if(!panel) return;
+  var canvas = panel.querySelector('.ln-canvas');
+  var svg = panel.querySelector('.ln-edges');
+  var summary = panel.querySelector('.ln-summary');
+  var nodes = {};
+  panel.querySelectorAll('.ln-node').forEach(function(n){ nodes[n.dataset.id] = n; });
+  var links = [];
+  for(var i = 0; i < 7; i++) links.push(['src', 'v' + i]);
+  links.push(['v4','r1'], ['v5','r2'], ['v6','r3'], ['r0','m'], ['r1','m'], ['r2','m'], ['r3','m'], ['v6','m']);
+  var paths = links.map(function(){
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.appendChild(p);
+    return p;
+  });
+  var dir = 'up', selected = 'm';
 
-<section class="pad" style="padding-top:0">
-  <div class="sec-inner">
-    <div class="center-head" data-reveal>
-      <span class="sec-eyebrow">Resolutions</span>
-      <h2 class="sec-title">Built for Uncompromising Data Integrity</h2>
-    </div>
-    <div class="resolution-orbit" data-reveal>
-      <canvas class="resolution-orbit-canvas" id="resolutionOrbitCanvas" aria-hidden="true"></canvas>
-      <div class="resolution-orbit-hub">Resolutions</div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">01</span>
-        <div class="resolution-orbit-title">Reproducibility</div>
-        <div class="resolution-orbit-desc">Rerun any experiment against the exact dataset version that produced it bit-for-bit, every time.</div>
-      </div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">02</span>
-        <div class="resolution-orbit-title">Traceability</div>
-        <div class="resolution-orbit-desc">See exactly how the data was collected, cleaned, and labeled, the full path from raw signal to label.</div>
-      </div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">03</span>
-        <div class="resolution-orbit-title">Collaboration</div>
-        <div class="resolution-orbit-desc">Distributed teams branch and work the same base dataset without ever overwriting each other's progress.</div>
-      </div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">04</span>
-        <div class="resolution-orbit-title">Auditability</div>
-        <div class="resolution-orbit-desc">A permanent record of who changed what, and why, for every version that ever existed — each entry SHA-256 hash-chained to the one before it, so tampering with history is mathematically detectable, not assumed.</div>
-      </div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">05</span>
-        <div class="resolution-orbit-title">Resolvability</div>
-        <div class="resolution-orbit-desc">Trace how a change ripples forward to see every downstream dataset, model, and report a single upstream edit would touch before it happens.</div>
-      </div>
-      <div class="resolution-orbit-node">
-        <span class="resolution-orbit-num">06</span>
-        <div class="resolution-orbit-title">Optimization</div>
-        <div class="resolution-orbit-desc">Map how data actually moves through the organization, surfacing duplicate pipelines, outdated processes, and where resources are being spent twice.</div>
-      </div>
-    </div>
-  </div>
-</section>
+  function draw(){
+    links.forEach(function(l, k){
+      var a = nodes[l[0]], b = nodes[l[1]];
+      var x1 = a.offsetLeft + a.offsetWidth, y1 = a.offsetTop + a.offsetHeight / 2;
+      var x2 = b.offsetLeft, y2 = b.offsetTop + b.offsetHeight / 2;
+      var mx = (x1 + x2) / 2;
+      paths[k].setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2);
+    });
+  }
+
+  function trace(){
+    var from = dir === 'down' ? 0 : 1, to = 1 - from;
+    var seen = {}, queue = [selected], used = links.map(function(){ return false; });
+    seen[selected] = true;
+    while(queue.length){
+      var id = queue.shift();
+      links.forEach(function(l, k){
+        if(l[from] !== id) return;
+        used[k] = true;
+        if(!seen[l[to]]){ seen[l[to]] = true; queue.push(l[to]); }
+      });
+    }
+    var count = { v: 0, r: 0, m: 0, s: 0 };
+    Object.keys(nodes).forEach(function(id){
+      var on = !!seen[id] && id !== selected;
+      nodes[id].classList.toggle('is-linked', on);
+      nodes[id].classList.toggle('is-selected', id === selected);
+      nodes[id].setAttribute('aria-pressed', id === selected ? 'true' : 'false');
+      if(on) count[id === 'src' ? 's' : id.charAt(0)]++;
+    });
+    paths.forEach(function(p, k){
+      p.classList.toggle('is-on', used[k]);
+      if(used[k]) svg.appendChild(p);
+    });
+    var parts = [];
+    function add(n, word){ if(n) parts.push(n + ' ' + word + (n > 1 ? 's' : '')); }
+    add(count.s, 'source'); add(count.v, 'version'); add(count.r, 'training run'); add(count.m, 'model');
+    var name = nodes[selected].querySelector('strong').textContent;
+    var list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
+    summary.textContent = parts.length
+      ? name + (dir === 'down' ? ' affects ' : ' comes from ') + list + '.'
+      : name + (dir === 'down' ? ' has nothing downstream.' : ' has nothing upstream in this view.');
+  }
+
+  Object.keys(nodes).forEach(function(id){
+    nodes[id].addEventListener('click', function(){ selected = id; trace(); });
+  });
+  panel.querySelectorAll('.ln-toggle button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      dir = btn.dataset.dir;
+      panel.querySelectorAll('.ln-toggle button').forEach(function(o){ o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+      trace();
+    });
+  });
+  if(window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
+  window.addEventListener('load', draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+  trace();
+})();
+</script>
+
 
 <section class="cta-final">
   <div class="bg-media"><video src="/imgbgm/playback.mp4" autoplay loop muted playsinline aria-hidden="true"></video></div>
@@ -354,7 +560,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

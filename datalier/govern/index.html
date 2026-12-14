@@ -12,14 +12,133 @@
   } catch (e) {}
 })();
 </script>
-<title>Governing - Datalier | Concave AI</title>
+<title>Data Governance - Datalier | Concave AI</title>
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="The Govern layer controls who can access, modify, or export data, and logs every action taken against it, role-based permissions, an immutable audit trail, and regulatory tagging that travels with the data.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<style>
+/* Accountability: two boxes over three, with a circle carved out of the center */
+.acc-bento{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;list-style:none;margin:56px 0 0;padding:0}
+.acc-card{grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:122px 30px 28px;border-radius:24px;background:rgba(var(--text-rgb),0.055)}
+/* top row reads from the top and bottom row from the bottom, leaving the middle clear */
+.acc-card:nth-child(-n+2){grid-column:span 3;justify-content:flex-start;padding:30px 30px 122px}
+.acc-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.55vw,24px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.acc-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim);max-width:560px}
+.acc-core{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:230px;height:230px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg)}
+.acc-core strong{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(24px,1.9vw,28px);letter-spacing:-0.03em;line-height:1.2;color:var(--text)}
+@media(max-width:900px){
+  .acc-bento{grid-auto-rows:auto;margin-top:36px}
+  .acc-card,.acc-card:nth-child(-n+2){grid-column:span 3;justify-content:flex-start;gap:18px;padding:28px 22px 24px}
+  .acc-card:last-child{grid-column:span 6}
+  .acc-core{position:static;transform:none;order:-1;grid-column:1/-1;width:auto;height:auto;margin-bottom:12px}
+}
+@media(max-width:560px){.acc-card,.acc-card:nth-child(-n+2),.acc-card:last-child{grid-column:span 6}}
+/* Regulatory Alignment: four plain boxes in a row */
+.reg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:56px 0 0;padding:0}
+.reg-card{display:flex;flex-direction:column;gap:16px;padding:30px 26px 32px;border-radius:24px;background:rgba(var(--text-rgb),0.055)}
+.reg-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.45vw,22px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.reg-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:1000px){.reg-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}}
+@media(max-width:560px){.reg-grid{grid-template-columns:1fr}}
+/* Governance dashboard */
+/* framed like the other product screens: black bezel in light mode, white in dark */
+.gd-screen{margin-top:44px;padding:16px;border-radius:30px;background:var(--scr-bezel);box-shadow:var(--scr-shadow)}
+.gd-win{height:clamp(620px,calc(100vh - 150px),840px);overflow-y:auto;scrollbar-width:thin;padding:20px clamp(14px,3vw,40px) 18px;border-radius:18px;background:var(--scr-card);color:var(--text);font-family:'Inter',sans-serif;text-align:left}
+.gd-win h3,.gd-win h4,.gd-win p,.gd-win ul{margin:0;padding:0;font-family:'Inter',sans-serif;letter-spacing:0}
+.gd-win ul{list-style:none}
+.gd-win h3{font-size:24px;font-weight:700;letter-spacing:-0.01em}
+.gd-win h4{font-size:14px;font-weight:600;line-height:1.45}
+.gd-win p,.gd-win small{display:block;font-size:12.5px;line-height:1.55;font-weight:400;color:var(--text-dim)}
+.gd-back{display:block;font-size:12.5px;margin-bottom:12px}
+.gd-head,.gd-top,.gd-bartop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gd-pill{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border:1px solid var(--border);border-radius:99px}
+.gd-ok::before{content:'';width:8px;height:8px;border-radius:50%;background:#17a34a}
+.gd-tabs{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none;margin-top:16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:500;white-space:nowrap;color:var(--text-dim)}
+.gd-tabs span{padding:0 6px 10px}
+.gd-tabs .on{color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
+.gd-tabs em{font-style:normal;font-size:11px;margin-left:5px;padding:1px 7px;border-radius:99px;border:1px solid rgba(198,122,20,0.45);color:#c67a14}
+.gd-how{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:11px 16px;font-size:13px;border:1px solid var(--border);border-radius:12px;background:rgba(var(--text-rgb),0.035)}
+.gd-card{margin-top:14px;padding:16px 20px;border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.gd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.gd-stats .gd-card{display:flex;flex-direction:column;gap:4px;margin:0}
+.gd-stats .gd-card>span,.gd-top>span:first-child{font-size:12.5px;font-weight:600;color:var(--text-dim)}
+.gd-gauge{position:relative;width:200px;max-width:100%;margin:2px auto 0}
+.gd-gauge svg{display:block;width:100%;height:auto}
+.gd-gauge b{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:30px;font-weight:700;line-height:1}
+.gd-win p.gd-center{text-align:center;margin-bottom:8px}
+.gd-big{display:block;font-size:32px;font-weight:700;line-height:1.15}
+.gd-seg{display:flex;gap:2px;height:10px;margin-top:12px}
+.gd-seg i{border-radius:4px;background:var(--text)}
+.gd-seg i:nth-child(2){background:rgba(var(--text-rgb),0.5)}
+.gd-seg i:nth-child(3){background:rgba(var(--text-rgb),0.2)}
+.gd-legend{display:flex;gap:16px;margin:6px 0 10px;font-size:12px;color:var(--text-dim)}
+.gd-legend span::before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;background:var(--text)}
+.gd-legend span:nth-child(2)::before{background:rgba(var(--text-rgb),0.5)}
+.gd-legend span:nth-child(3)::before{background:rgba(var(--text-rgb),0.2)}
+.gd-legend b{color:var(--text)}
+.gd-openlist{margin-top:10px!important}
+.gd-openlist li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 16px;align-items:center;gap:12px;margin-bottom:8px;font-size:12.5px}
+.gd-openlist li>span:first-child{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gd-openlist b{text-align:right}
+.gd-actions{display:flex;flex-wrap:wrap;gap:8px}
+.gd-btn{display:inline-block;flex:none;font-size:12px;font-weight:600;padding:7px 12px;border:1px solid var(--border);border-radius:9px;white-space:nowrap}
+.gd-solid{background:var(--invert-bg);color:var(--invert-text);border-color:var(--invert-bg)}
+.gd-facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
+.gd-facts span{display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px}
+.gd-facts b{font-size:13.5px;font-weight:600}
+.gd-dot::before{content:'';display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:rgba(var(--text-rgb),0.75);vertical-align:middle}
+.gd-dot.amber::before{background:#c67a14}
+.gd-dot.red::before{background:#d93636}
+.gd-dot.green::before{background:#17a34a}
+.gd-flush{padding:0;overflow:hidden}
+.gd-bartop{align-items:center;padding:12px 20px;border-bottom:1px solid var(--border)}
+.gd-bartop h4 small{display:inline;margin-left:8px}
+.gd-link{font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.gd-export{display:grid;grid-template-columns:130px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 20px}
+.gd-export>b{font-size:12.5px}
+.gd-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;font-size:12.5px;border-top:1px solid var(--border);background:rgba(var(--text-rgb),0.035)}
+.gd-scroll{max-height:300px;overflow-y:auto;scrollbar-width:thin}
+.gd-row{display:grid;gap:18px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.gd-scroll .gd-row:last-child{border-bottom:0}
+.gd-area{grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) 130px 100px}
+.gd-fw{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.6fr) 70px}
+.gd-th{padding-top:9px;padding-bottom:9px;font-size:12px;font-weight:600;background:rgba(var(--text-rgb),0.035)}
+.gd-th>span:last-child{text-align:right}
+.gd-area li{position:relative;padding-left:16px;margin-bottom:6px;font-size:12.5px;line-height:1.5}
+.gd-area li::before{content:'';position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%}
+.gd-area li.gd-gap::before{background:#d93636}
+.gd-area li.gd-part::before{background:#c67a14}
+.gd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gd-n{display:block;font-size:20px;font-weight:700}
+.gd-bar{display:flex;height:6px;margin:5px 0;border-radius:99px;overflow:hidden;background:rgba(var(--text-rgb),0.12)}
+.gd-bar i{display:block;height:100%}
+.gd-bar i.gd-met{background:var(--text)}
+.gd-bar i.gd-part{background:rgba(var(--text-rgb),0.45)}
+.gd-win small b{color:var(--text)}
+.gd-pct{font-size:19px;font-weight:700;text-align:right}
+.gd-out{display:block}
+.gd-out h4{font-size:13px;margin-bottom:4px}
+.gd-out p b{color:var(--text)}
+.gd-rule{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:20px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.gd-rule:last-child{border-bottom:0}
+.gd-rule p{padding-left:15px}
+.gd-win p.gd-note{margin-top:16px;font-size:12px}
+@media(max-width:900px){
+  .gd-screen{margin-top:30px;padding:8px;border-radius:22px}
+  .gd-win{padding:14px;border-radius:15px}
+  .gd-stats,.gd-area,.gd-fw,.gd-export{grid-template-columns:1fr}
+  .gd-row{gap:8px}
+  .gd-th{display:none}
+  .gd-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gd-record .gd-top,.gd-foot{flex-direction:column;align-items:flex-start}
+  .gd-pct{text-align:left}
+  .gd-rule{grid-template-columns:1fr;gap:8px;justify-items:start}
+}
+</style>
 </head>
 <body>
 
@@ -30,32 +149,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -87,9 +224,7 @@
     <div class="hero-overlay"></div>
     <div class="sec-inner layer-hero-inner">
       <div class="layer-hero-content" data-reveal="slide-left">
-        <span class="layer-hero-label">Data Layer</span>
-        <h1>Govern</h1>
-        <p class="layer-hero-sub">Traceability, accountability, and reliability built into every layer.</p>
+        <h1>Data Governance</h1>
       </div>
     </div>
   </div>
@@ -102,164 +237,240 @@
       <div class="wwd-feature-scrim" aria-hidden="true"></div>
       <div class="wwd-feature-copy">
         <span class="sec-eyebrow">What It Does</span>
-        <p class="lead-text">The governance layer is an architectural fundamental rather than an isolated module operating continuously across all five platform layers. Every operation interacting with a dataset is automatically logged, cryptographically attributed, and indexed for instant retrieval. This produces an uninterrupted, machine-generated audit trail capturing the complete data lifecycle from transformation and cleaning to labeling, verification, versioning, export, and active remediation, eliminating manual compliance overhead entirely.</p>
-        <p class="lead-text">As enterprise AI faces increasing regulatory scrutiny, organizations must address a critical imperative "How was this model trained, and can you prove it?" Concave AI guarantees that the evidence is continuously available, verified, and generated without human intervention.</p>
+        <p class="lead-text">Governance runs beneath every layer of the platform, holding a living record of how each dataset is owned, protected and evidenced. Accountability, data protection and regulatory controls are maintained continuously, every action is sealed into a verifiable audit chain, and a signed governance report can be issued for any version on demand, providing defensible, audit-ready evidence across the full life cycle of every dataset.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
-  <!-- Desktop: sticky diagram + text, driven by scroll position. Intro
-       slide, then one slide per governance control — canvas is a
-       pixel-dot wireframe octagonal prism (8 flat sides, one per control)
-       that spins continuously in 3D and, on each control slide, revolves
-       and settles with that control's face toward the viewer. Same
-       mechanics as the Label page's AI Engines section; see
-       initGovernScroll in platform-motion.js. -->
-  <div class="layer-scroll" id="governScroll">
-    <div class="layer-sticky">
-      <div class="sec-inner layer-sticky-inner">
-        <div class="layer-copy-col">
-          <div class="layer-slide-tagline" id="governTagline"></div>
-          <h3 class="layer-slide-heading" id="governHeading">Eight Controls, Continuous Governance</h3>
-          <p class="layer-slide-desc" id="governDesc">Eight automated controls run on every dataset, on every layer, every time provenance, logging, lineage, integrity, quality, export sign-off, compliance documentation, and retention, with no manual audit required.</p>
-
-          <div class="layer-progress-row" id="governProgressRow">
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-            <span class="layer-progress-seg"><span></span></span>
-          </div>
-
-          <div class="layer-nav">
-            <button class="layer-arrow-btn govern-prev" type="button" aria-label="Previous control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <button class="layer-arrow-btn govern-next" type="button" aria-label="Next control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-          </div>
-        </div>
-
-        <div class="layer-diagram-col">
-          <div class="layer-diagram-wrap">
-            <canvas id="governOctagon" aria-hidden="true"></canvas>
-          </div>
-          <div class="layer-scroll-hint" id="governScrollHint">Scroll to continue</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile: plain stacked list, no sticky/scroll-driven behavior -->
-  <div class="sec-inner layer-mobile">
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Provenance Tracking</div>
-      <p class="layer-mobile-desc">Every data records its origin storage backend, file, query, or upload and that provenance persists through every operation into the final lineage report.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Operation Logging</div>
-      <p class="layer-mobile-desc">Every transformation, labeling decision, review, and export is logged and cryptographically sealed with SHA-256 hash-chained every five minutes, so tampering with the history isn&rsquo;t just against policy, it&rsquo;s mathematically detectable.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Lineage Reports</div>
-      <p class="layer-mobile-desc">Every version auto-generates a structured lineage document for identity, provenance, transformations, and risk included with every export.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Version Integrity</div>
-      <p class="layer-mobile-desc">Every frozen version is SHA-256 hash-verified across data, labels, and metadata, providing cryptographic proof for the export that  matches what was approved.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Quality Gates</div>
-      <p class="layer-mobile-desc">Data points must clearly state configurable thresholds with detected PII, freeze status, lineage completeness, quality score before export. Some gates block outright with no override others warn and require an explicit, audited override. Nothing leaves silently.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Segregation of Duties</div>
-      <p class="layer-mobile-desc">Exporting a dataset classified &ldquo;restricted&rdquo; requires sign-off from a different admin than whoever requested it, enforced on the server. No single person can move your most sensitive data out alone.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Compliance Documentation</div>
-      <p class="layer-mobile-desc">Every version can generate a real Datasheet for Data entities and an EU AI Act Article 10 evidence pack for provenance, license, consent, and bias examination which are assembled automatically, downloadable as a real PDF. Includes a GDPR erasure receipt, cryptographically hashed, for every row removed on request.</p>
-    </div>
-    <div class="layer-mobile-item">
-      <div class="layer-mobile-tagline">Governance Control</div>
-      <div class="layer-mobile-name">Retention Lifecycle</div>
-      <p class="layer-mobile-desc">Datasets warn before their retention window closes, auto-archive on expiry, and stay recoverable for 30 days before permanent deletion with no manual cleanup, nothing disappears without warning.</p>
-    </div>
-  </div>
-</section>
-
-<section class="pad" style="padding-top:0">
-  <div class="sec-inner">
-    <!-- Same side-by-side shape as the main Datalier page's "Automated
-         Closed-Loop Remediation" section (.export-panel: copy column +
-         a radial hub/spoke visual with a traveling dot) — copy with the
-         five capabilities listed as points on one side, an equal-point
-         radial diagram of the same five on the other, instead of a
-         stacked full-width orbit. -->
-    <div class="export-panel gov-feature-panel">
-      <div class="export-copy" data-reveal="slide-left">
-        <span class="sec-eyebrow">What It Produces</span>
-        <h2 class="sec-title">Governance that wraps every dataset, continuously.</h2>
-        <p class="sec-desc">Five controls run on every data from the moment it's imported not a checklist run once at export time.</p>
-        <ol class="gov-feature-list">
-          <li><span class="gov-li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><div><strong>Governance Health</strong><span>A continuously computed risk score flags exactly which compliance gaps are open.</span></div><em class="gov-li-n">01</em></li>
-          <li><span class="gov-li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg></span><div><strong>PII Scan Posture</strong><span>Automated detection flags personal data before it ever reaches a training run.</span></div><em class="gov-li-n">02</em></li>
-          <li><span class="gov-li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><div><strong>Legal Consent</strong><span>Training-use consent is declared and enforced per dataset.</span></div><em class="gov-li-n">03</em></li>
-          <li><span class="gov-li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><strong>Residency &amp; Lock</strong><span>Storage region is pinned and versions can be frozen.</span></div><em class="gov-li-n">04</em></li>
-          <li><span class="gov-li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><strong>Cryptographic Integrity</strong><span>Every record is SHA-256 hash-chained to the one before it.</span></div><em class="gov-li-n">05</em></li>
-        </ol>
-      </div>
-
-      <div class="export-visual gov-feature-visual" data-reveal="slide-right">
-        <div class="up-screen gov-screen" role="img" aria-label="A screen showing the governance dashboard: health score 96 out of 100 and five controls all passing">
-        <div class="up-display gov-display"><div class="gov-scr">
-          <div class="gov-scr-bar"><span class="gov-scr-dots"><i></i><i></i><i></i></span><span class="gov-scr-title">Governance · customer-support-v3</span><span class="gov-scr-live"><i></i>Live</span></div>
-          <div class="gov-scr-head">
-            <div class="gov-scr-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gov-ring-bg"/><circle cx="60" cy="60" r="50" class="gov-ring-fg" pathLength="100"/></svg><b>96</b><small>/100</small></div>
-            <div class="gov-scr-sum"><strong>Governance Health</strong><span>All 5 controls active on this dataset</span><em>Audit-ready · updated just now</em></div>
-          </div>
-          <div class="gov-scr-rows">
-            <div class="gov-scr-row"><span class="gov-scr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span class="gov-scr-name">Risk score</span><span class="gov-scr-val">Low</span><span class="gov-scr-chip"><i></i>Pass</span></div>
-            <div class="gov-scr-row"><span class="gov-scr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg></span><span class="gov-scr-name">PII scan</span><span class="gov-scr-val">2 fields masked</span><span class="gov-scr-chip"><i></i>Pass</span></div>
-            <div class="gov-scr-row"><span class="gov-scr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="gov-scr-name">Consent</span><span class="gov-scr-val">Declared</span><span class="gov-scr-chip"><i></i>Pass</span></div>
-            <div class="gov-scr-row"><span class="gov-scr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="gov-scr-name">Residency</span><span class="gov-scr-val">EU-West · locked</span><span class="gov-scr-chip"><i></i>Pass</span></div>
-            <div class="gov-scr-row"><span class="gov-scr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="gov-scr-name">Integrity</span><span class="gov-scr-val">Chain verified</span><span class="gov-scr-chip"><i></i>Pass</span></div>
-          </div>
-        </div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pad" style="padding-top:0">
+<section class="pad acc" style="padding-top:0">
   <div class="sec-inner">
     <div class="center-head" data-reveal>
-      <span class="sec-eyebrow">Why It Matters</span>
-      <h2 class="sec-title">Governance that strengthens your AI</h2>
+      <h2 class="sec-title">Clear Ownership &amp; Defensible Decisions</h2>
     </div>
-    <div class="govern-why-grid">
-      <div class="govern-why-circle" data-reveal="zoom">
-        <canvas class="govern-why-canvas" aria-hidden="true"></canvas>
-        <div class="govern-why-text">Enterprise clients, procurement leads, and risk committees all demand proof that training datasets are meticulously documented, reproducible, and rigorously quality-assured.</div>
+    <ul class="acc-bento">
+      <li class="acc-card">
+        <h3>Defined Ownership</h3>
+        <p>Clear stewardship and privacy responsibility are assigned to every dataset, with periodic reviews ensuring accountability never lapses as teams and priorities change.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Purpose &amp; Legal Basis</h3>
+        <p>The intended use and lawful basis of every dataset are formally recorded, so data is deployed only for purposes the organization has sanctioned.</p>
+      </li>
+      <li class="acc-core">
+        <strong>Accountability</strong>
+      </li>
+      <li class="acc-card">
+        <h3>Location &amp; Transfers</h3>
+        <p>Where data resides and where it travels are documented in full, giving the organization command over jurisdictional obligations and cross-border exposure.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Collection &amp; Content</h3>
+        <p>How data was gathered and what it contains are captured at the source, establishing a defensible account of every dataset's origins and character.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Impact Assessment</h3>
+        <p>Potential risks to individuals and the organization are assessed and recorded before data is put to use, so consequential decisions rest on deliberate, documented judgment.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="pad acc" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Responsibility Beyond Compliance</h2>
+    </div>
+    <ul class="acc-bento">
+      <li class="acc-card">
+        <h3>Personal Data Safeguards</h3>
+        <p>The presence of personal data is established for every dataset, and de-identification obligations are met or formally reasoned, so sensitive information is never handled by assumption.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Rights to Use</h3>
+        <p>Licensing, consent and permission to train are verified and recorded, ensuring every dataset is deployed on clear and defensible legal ground.</p>
+      </li>
+      <li class="acc-core">
+        <strong>Data Protection</strong>
+      </li>
+      <li class="acc-card">
+        <h3>Retention &amp; Security</h3>
+        <p>Retention periods and security measures are defined for every dataset, so data is held only as long as necessary and protected for as long as it is held.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Bias Examination</h3>
+        <p>Each dataset is examined for bias, or its exemption is explicitly reasoned, so fairness is a documented decision rather than an afterthought.</p>
+      </li>
+      <li class="acc-card">
+        <h3>Complete Documentation</h3>
+        <p>Privacy notices, consent evidence and supporting records are maintained in full, giving every protection decision a verifiable foundation.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="pad reg" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Regulatory Alignment</h2>
+    </div>
+    <ul class="reg-grid">
+      <li class="reg-card">
+        <h3>Contextual Applicability</h3>
+        <p>Relevant frameworks are determined from each dataset's profile, jurisdiction and governing policy, concentrating effort exclusively on obligations that genuinely apply.</p>
+      </li>
+      <li class="reg-card">
+        <h3>Perpetual Control Assessment</h3>
+        <p>Every control is evaluated against the evidence on record and recalibrates the instant that evidence changes, sustaining alignment without periodic manual audit.</p>
+      </li>
+      <li class="reg-card">
+        <h3>Precision Remediation</h3>
+        <p>Each unresolved control is traced to the exact point of resolution, converting regulatory obligation into clear, executable action.</p>
+      </li>
+      <li class="reg-card">
+        <h3>Evidential Assurance</h3>
+        <p>Alignment rests on verifiable records rather than assertion, giving legal, risk and compliance leaders a defensible foundation for their own determinations.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+
+<section class="pad gd" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Unified Governance</h2>
+    </div>
+    <div class="gd-screen">
+    <div class="gd-win" tabindex="0" role="region" aria-label="Governance dashboard">
+      <span class="gd-back">&larr; Back to Governance</span>
+      <div class="gd-head">
+        <div><h3>retail-shelf-images</h3><p>Governance. The record, protection and evidence of this dataset.</p></div>
+        <span class="gd-pill">v1.3</span>
       </div>
-      <div class="govern-why-circle" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="govern-why-canvas" aria-hidden="true"></canvas>
-        <div class="govern-why-text">Compiling that audit trail by hand becomes unsustainable operational friction the moment dataset volume and release velocity scale up.</div>
+      <div class="gd-tabs" aria-hidden="true"><span class="on">Overview <em>8</em></span><span>Accountability</span><span>Data protection</span><span>Frameworks</span><span>Governance report</span><span>Activity</span></div>
+      <div class="gd-how"><b>How to read this page</b><span>Show</span></div>
+
+      <div class="gd-stats">
+        <div class="gd-card">
+          <div class="gd-top"><span>Coverage</span><span class="gd-pill gd-ok">In place</span></div>
+          <div class="gd-gauge">
+            <svg viewBox="0 0 124 66" aria-hidden="true">
+              <path d="M8 60A52 52 0 0 1 112 60" fill="none" pathLength="100" stroke="#f4c3c3" stroke-width="10" stroke-dasharray="59 100"/>
+              <path d="M8 60A52 52 0 0 1 112 60" fill="none" pathLength="100" stroke="#f3d5bd" stroke-width="10" stroke-dasharray="0 60 24 100"/>
+              <path d="M8 60A52 52 0 0 1 112 60" fill="none" pathLength="100" stroke="#c0e6cd" stroke-width="10" stroke-dasharray="0 85 15 100"/>
+              <path d="M8 60A52 52 0 0 1 112 60" fill="none" pathLength="100" stroke="#17a34a" stroke-width="3.6" stroke-dasharray="88 100"/>
+              <path d="M100 44.2L117.6 37.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <b>88%</b>
+          </div>
+          <p class="gd-center">Controls are largely in place</p>
+          <small>A partial control counts in half</small>
+        </div>
+        <div class="gd-card">
+          <span>Applicable controls</span><b class="gd-big">48</b><small>5 frameworks in scope</small>
+          <div class="gd-seg"><i style="flex:40"></i><i style="flex:4"></i><i style="flex:4"></i></div>
+          <div class="gd-legend"><span>Met <b>40</b></span><span>Partial <b>4</b></span><span>Gap <b>4</b></span></div>
+          <p>40 of 48 applicable controls are evidenced. 4 have no evidence on record and 4 are partly evidenced, across 4 areas.</p>
+        </div>
+        <div class="gd-card">
+          <span>Open work by area</span><b class="gd-big">8</b><small>open in 4 areas</small>
+          <ul class="gd-openlist"><li><span>Data protection</span><span class="gd-bar"><i class="gd-met" style="width:100%"></i></span><b>3</b></li><li><span>Accountability record</span><span class="gd-bar"><i class="gd-met" style="width:67%"></i></span><b>2</b></li><li><span>Quality and review</span><span class="gd-bar"><i class="gd-met" style="width:67%"></i></span><b>2</b></li><li><span>Versions and release</span><span class="gd-bar"><i class="gd-met" style="width:33%"></i></span><b>1</b></li></ul>
+        </div>
       </div>
-      <div class="govern-why-circle" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="govern-why-canvas" aria-hidden="true"></canvas>
-        <div class="govern-why-text">Enterprise pipelines need governance built in — automated mechanics that generate continuous, audit-ready documentation without adding manual overhead.</div>
+
+      <div class="gd-card gd-record">
+        <div class="gd-top">
+          <div><h4>Record on file</h4><p>The facts that decide which rules apply to this dataset.</p></div>
+          <div class="gd-actions"><span class="gd-btn gd-solid">Record a review</span><span class="gd-btn">Accountability record</span><span class="gd-btn">Request an exception</span></div>
+        </div>
+        <div class="gd-facts"><div><span>Classification</span><b class="gd-dot ">Internal</b></div><div><span>Personal data</span><b class="gd-dot amber">Not scanned</b></div><div><span>Impact assessment</span><b class="gd-dot amber">Not required</b></div><div><span>Periodic review</span><b class="gd-dot red">Overdue</b></div><div><span>Owner</span><b class="gd-dot green">Data Governance Lead</b></div><div><span>Released outside</span><b class="gd-dot ">Nowhere</b></div></div>
       </div>
+
+      <div class="gd-card gd-flush">
+        <div class="gd-bartop"><h4 class="gd-dot amber">Export: Needs approval <small>v1.3. 1 open</small></h4><span class="gd-link">All 7 checks</span></div>
+        <div class="gd-export"><b>Needs approval</b><div><h4>Masking recorded as not needed</h4><p>No extreme detail recorded</p></div><span class="gd-link">Open</span></div>
+        <div class="gd-foot"><span>What you recorded is saved. As the only member, you give the approval yourself; it is recorded under your name.</span><span class="gd-btn gd-solid">Accept and record</span></div>
+      </div>
+
+      <div class="gd-card gd-flush">
+        <div class="gd-bartop"><div><small>Open controls by where they are resolved</small><h4>Work to be done</h4></div><span class="gd-link">See every control</span></div>
+        <div class="gd-row gd-area gd-th"><span>Area</span><span>Controls still open</span><span>Open</span><span></span></div>
+        <div class="gd-scroll" tabindex="0" role="region" aria-label="Work to be done">
+            <div class="gd-row gd-area">
+              <div><h4>Data protection</h4><p>Classification, personal data, license, consent, bias</p></div>
+              <ul><li class="gd-gap"><span class="gd-sr">Gap: </span>Personal data is retained no longer than the purpose requires</li><li class="gd-gap"><span class="gd-sr">Gap: </span>Data subjects are informed of how their data is used</li><li class="gd-part"><span class="gd-sr">Partial: </span>The effectiveness of security measures is tested</li></ul>
+              <div><b class="gd-n">3</b><span class="gd-bar"><i class="gd-part" style="width:33%"></i></span><small>2 gaps, 1 partial</small></div>
+              <div><span class="gd-btn">Resolve &rarr;</span></div>
+            </div>
+            <div class="gd-row gd-area">
+              <div><h4>Accountability record</h4><p>Responsibility, purpose and lawful basis</p></div>
+              <ul><li class="gd-gap"><span class="gd-sr">Gap: </span>A lawful basis for processing is identified and documented</li><li class="gd-part"><span class="gd-sr">Partial: </span>Records of processing activities are maintained</li></ul>
+              <div><b class="gd-n">2</b><span class="gd-bar"><i class="gd-part" style="width:50%"></i></span><small>1 gap, 1 partial</small></div>
+              <div><span class="gd-btn">Resolve &rarr;</span></div>
+            </div>
+            <div class="gd-row gd-area">
+              <div><h4>Quality and review</h4><p>Quality assessment and label review</p></div>
+              <ul><li class="gd-gap"><span class="gd-sr">Gap: </span>Data used for decisions is complete, accurate and consistent</li><li class="gd-part"><span class="gd-sr">Partial: </span>The data is free from contradiction and duplication</li></ul>
+              <div><b class="gd-n">2</b><span class="gd-bar"><i class="gd-part" style="width:50%"></i></span><small>1 gap, 1 partial</small></div>
+              <div><span class="gd-btn">Resolve &rarr;</span></div>
+            </div>
+            <div class="gd-row gd-area">
+              <div><h4>Versions and release</h4><p>Split, release and signature</p></div>
+              <ul><li class="gd-part"><span class="gd-sr">Partial: </span>Evaluation data is representative of the intended context of use</li></ul>
+              <div><b class="gd-n">1</b><span class="gd-bar"><i class="gd-part" style="width:100%"></i></span><small>0 gaps, 1 partial</small></div>
+              <div><span class="gd-btn">Resolve &rarr;</span></div>
+            </div>
+        </div>
+        <div class="gd-foot">8 open controls in 4 areas: 4 with no evidence, 4 partly evidenced.</div>
+      </div>
+
+      <div class="gd-card gd-flush">
+        <div class="gd-bartop"><div><small>5 in scope of 9 supported</small><h4>Coverage by framework</h4></div><span class="gd-link">Open controls</span></div>
+        <div class="gd-row gd-fw gd-th"><span>Framework</span><span>Applies because</span><span>Controls</span><span>Coverage</span></div>
+        <div class="gd-scroll" tabindex="0" role="region" aria-label="Coverage by framework">
+            <div class="gd-row gd-fw">
+              <div><h4>India DPDP Act 2023</h4><p>Digital personal data processed in India, and abroad when offered to people in India</p></div>
+              <p class="gd-why">Personal data, and India is a declared jurisdiction</p>
+              <div><span class="gd-bar"><i class="gd-met" style="width:80.0%"></i><i class="gd-part" style="width:10.0%"></i></span><small><b>8</b> met, 1 partial, 1 gap</small></div>
+              <b class="gd-pct">85%</b>
+            </div>
+            <div class="gd-row gd-fw">
+              <div><h4>NIST AI RMF and AI 600-1</h4><p>Governance of data used by AI systems</p></div>
+              <p class="gd-why">Applies to every dataset</p>
+              <div><span class="gd-bar"><i class="gd-met" style="width:100.0%"></i><i class="gd-part" style="width:0.0%"></i></span><small><b>7</b> met, 0 partial, 0 gaps</small></div>
+              <b class="gd-pct">100%</b>
+            </div>
+            <div class="gd-row gd-fw">
+              <div><h4>ISO/IEC 27001:2022 Annex A</h4><p>Information security controls for a data asset</p></div>
+              <p class="gd-why">Applies to every dataset</p>
+              <div><span class="gd-bar"><i class="gd-met" style="width:90.9%"></i><i class="gd-part" style="width:9.1%"></i></span><small><b>10</b> met, 1 partial, 0 gaps</small></div>
+              <b class="gd-pct">95%</b>
+            </div>
+            <div class="gd-row gd-fw">
+              <div><h4>ISO/IEC 5259 data quality</h4><p>Data quality for analytics and machine learning</p></div>
+              <p class="gd-why">Applies to every dataset</p>
+              <div><span class="gd-bar"><i class="gd-met" style="width:57.1%"></i><i class="gd-part" style="width:14.3%"></i></span><small><b>4</b> met, 1 partial, 2 gaps</small></div>
+              <b class="gd-pct">64%</b>
+            </div>
+            <div class="gd-row gd-fw">
+              <div><h4>Croissant RAI 1.0</h4><p>Responsible AI metadata that accompanies a published dataset</p></div>
+              <p class="gd-why">Applies to every dataset</p>
+              <div><span class="gd-bar"><i class="gd-met" style="width:84.6%"></i><i class="gd-part" style="width:7.7%"></i></span><small><b>11</b> met, 1 partial, 1 gap</small></div>
+              <b class="gd-pct">88%</b>
+            </div>
+        </div>
+        <div class="gd-foot gd-out"><h4>Not in scope</h4><p><b>GDPR.</b> Declared jurisdictions do not include European Union or United Kingdom.</p><p><b>EU AI Act, Article 53(1)(d).</b> Applies when the organization selects it.</p><p><b>HIPAA de-identification.</b> No health data declared.</p><p><b>CCPA and CPRA.</b> Applies when California is a declared jurisdiction, or when selected.</p></div>
+      </div>
+
+      <div class="gd-card gd-flush">
+        <div class="gd-bartop"><div><small>Requirements your organization enforces</small><h4>Organization policy rules</h4></div></div>
+        <div class="gd-rule"><div><h4 class="gd-dot amber">4 version(s) are not frozen</h4><p>Freeze versions before exporting them for training</p></div><span class="gd-link">Freeze Versions</span><span class="gd-btn">Request exception</span></div>
+        <div class="gd-rule"><div><h4 class="gd-dot amber">Periodic review is overdue (every 90 days); never reviewed</h4><p>Review the dataset's governance and attest the review</p></div><span class="gd-link">Record a review</span><span class="gd-btn">Request exception</span></div>
+      </div>
+      <p class="gd-note">Evidence assembled from the platform's own records toward an assessment. It does not certify compliance with any law or standard and is not legal advice.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -335,7 +546,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

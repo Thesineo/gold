@@ -12,14 +12,72 @@
   } catch (e) {}
 })();
 </script>
-<title>Observe — Datalier | Concave AI</title>
+<title>Data Observability - Datalier | Concave AI</title>
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="The Observe layer monitors deployed models, detects drift, and routes targeted corrections back through the labeling layer — closing the loop without manual investigation.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<style>
+/* Observe: the monitoring to validation loop */
+.obf-scroll{max-width:1420px;margin:0 auto;overflow-x:auto}
+.obf-scroll svg{display:block;width:100%;min-width:980px;height:auto;font-family:'Inter',sans-serif;text-anchor:middle}
+.obf-wire{fill:none;stroke:var(--text);stroke-width:2.6;stroke-linejoin:round}
+.obf-wire.is-dashed{stroke-dasharray:7 6;stroke-width:2.2}
+.obf-wire.is-loop{stroke-opacity:.55}
+.obf-head{fill:var(--text)}
+.obf-node{--a:#4f5fa8;filter:drop-shadow(0 12px 16px rgba(0,0,0,0.09))}
+.obf-node.is-fix{--a:#2f8f8a}
+.obf-box{fill:var(--bg);stroke:var(--a);stroke-opacity:.45;stroke-width:1.5}
+.obf-node.is-new .obf-box{stroke-dasharray:7 5;stroke-opacity:.8}
+.obf-bar{fill:var(--a)}
+.obf-title{fill:var(--text);font-size:19px;font-weight:600;letter-spacing:-0.01em}
+.obf-rule{stroke:var(--border);stroke-width:1}
+.obf-term{fill:var(--text-dim);font-size:13px;font-weight:500}
+.obf-src rect{fill:var(--invert-bg)}
+.obf-src text{fill:var(--invert-text);font-size:15px;font-weight:600;dominant-baseline:central}
+/* Performance Intelligence: six plain boxes */
+.pi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:48px 0 0;padding:0}
+.pi-card{display:flex;flex-direction:column;gap:16px;padding:30px 30px 34px;border-radius:24px;background:rgba(var(--text-rgb),0.055)}
+.pi-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.45vw,22px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.pi-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:1000px){.pi-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}}
+@media(max-width:600px){.pi-grid{grid-template-columns:1fr}}
+/* Drift and fixes: the split-scroll used on the Transform page */
+.dr-sx{margin-top:0}
+.dr-sx .sx-pin{height:min(600px,calc(100vh - 130px));min-height:500px}
+.dr-sx .sx-card{--sq:clamp(96px,calc((min(600px,100vh - 130px) - 60px) / 4),132px);column-gap:clamp(32px,4vw,72px);align-content:center;padding:clamp(28px,4vw,64px);border-radius:32px;background:var(--bg);border:1px solid var(--border);box-shadow:0 30px 70px -24px rgba(0,0,0,0.22),0 2px 8px rgba(0,0,0,0.05);color:var(--text)}
+:root[data-theme="dark"] .dr-sx .sx-card{background:#161617;box-shadow:0 30px 70px -24px rgba(0,0,0,0.85)}
+.dr-sx .sx-tab{padding:8px;border-color:rgba(var(--text-rgb),0.3);color:var(--text)}
+.dr-sx .sx-tab:hover{border-color:var(--text)}
+.dr-sx .sx-tab.is-active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.dr-sx .sx-tab-t{font-size:17px}
+.dr-sx .sx-tab:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.dr-sx .sx-right{display:grid;align-content:start;justify-items:end}
+.dr-sx .sx-panel{position:static;grid-area:1/1;width:min(1080px,100%);text-align:right}
+/* heading, rule and description share one right edge */
+.dr-title{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(28px,3vw,48px);line-height:1.18;letter-spacing:-0.035em;color:var(--text)}
+.dr-title::after{content:'';display:block;width:72px;height:3px;border-radius:3px;background:var(--text);margin:32px 0 0 auto}
+.dr-desc{margin:32px 0 0 auto;max-width:920px;font-size:clamp(16px,1.3vw,20px);line-height:1.7;letter-spacing:-0.01em;color:var(--text-dim)}
+@media(max-width:900px){
+  .dr-sx .sx-pin{height:auto;min-height:0}
+  .dr-sx .sx-card{--sq:auto;grid-template-columns:minmax(0,1fr);padding:22px;border-radius:24px}
+  .dr-sx .sx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dr-sx .sx-tab{width:auto;height:64px}
+  .dr-sx .sx-tab-t{font-size:12.5px}
+  .dr-sx .sx-right{min-height:0}
+  .dr-sx .sx-panel{text-align:left}
+  .dr-title::after{margin-left:0}
+  .dr-desc{margin-left:0}
+}
+/* Reliability: four boxes in one row, heading on one line */
+.mr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1000px){.mr .center-head{max-width:none}.mr .sec-title{white-space:nowrap}}
+@media(max-width:1100px){.mr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mr-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -30,32 +88,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -87,9 +163,7 @@
     <div class="hero-overlay"></div>
     <div class="sec-inner layer-hero-inner">
       <div class="layer-hero-content" data-reveal="slide-left">
-        <span class="layer-hero-label">Data Layer</span>
-        <h1>Observe</h1>
-        <p class="layer-hero-sub">Monitor deployed models. Detect drift. Fix the data. Close the loop.</p>
+        <h1>Data Observability</h1>
       </div>
     </div>
   </div>
@@ -102,139 +176,143 @@
       <div class="wwd-feature-scrim" aria-hidden="true"></div>
       <div class="wwd-feature-copy">
         <span class="sec-eyebrow">What It Does</span>
-        <p class="lead-text">The observability layer creates a loop for ML lifecycle by continuously mapping production model performance directly back to foundational training data. When deployed models exhibit drift or edge-case failures, the system diagnoses root-cause degradation at the data tier rather than the architecture level. It automatically initiates an active learning feedback loop that routes edge cases through human-in-the-loop validation, commits a newly versioned dataset, and streams remediated training data directly into active retraining pipelines.</p>
+        <p class="lead-text">Observe connects production predictions across every modality to the data behind them. It measures accuracy, drift and confidence against limits you define, and traces each failure to the classes, datasets and records responsible. It then runs a governed correction cycle: review, a new dataset version, and retraining. Each fix is verified against your baseline on held-out data, at the level of autonomy you choose.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
+<section class="pad obf" style="padding-top:0">
   <div class="sec-inner">
-    <div class="loop-panel" data-reveal="zoom">
-      <svg class="loop-panel-svg" id="loopPanelSvg">
-        <path id="loopRectPath" stroke-linejoin="round"/>
-        <circle class="loop-panel-dot" id="loopPanelDot" r="6"></circle>
-      </svg>
-
-      <div class="loop-card-grid">
-        <div class="loop-card" style="grid-area:c1" data-loop-card="1" data-reveal="zoom">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">01</div>
-          <div class="loop-card-title">Model Registry</div>
-          <div class="loop-card-body">Where the AI-ready data and its trained model are registered together, the fixed reference point where every prediction gets measured against.</div>
-        </div>
-        <div class="loop-card" style="grid-area:c2" data-loop-card="2" data-reveal="zoom" data-reveal-delay="1">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">02</div>
-          <div class="loop-card-title">Prediction Logs</div>
-          <div class="loop-card-body">Live predictions streams in from the pipelines actually running the model, captured as they exhibit in production.</div>
-        </div>
-        <div class="loop-card" style="grid-area:c3" data-loop-card="3" data-reveal="zoom" data-reveal-delay="2">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">03</div>
-          <div class="loop-card-title">Run Lifecycle</div>
-          <div class="loop-card-body">Each prediction is tested against ground truth provided manually, or derived through logical evaluation rules.</div>
-        </div>
-
-        <div class="loop-card loop-card-side" style="grid-area:c4" data-loop-card="4" data-reveal="zoom">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">04</div>
-          <div class="loop-card-title">Drift Detection</div>
-          <div class="loop-card-body">Measures how far, and how unevenly, the model has drifted from its registration performance.</div>
-        </div>
-        <div class="loop-card loop-card-side" style="grid-area:c5" data-loop-card="5" data-reveal="zoom" data-reveal-delay="1">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">05</div>
-          <div class="loop-card-title">Run Drift Analysis</div>
-          <div class="loop-card-body">Traces drift back to the specific data responsible, records actively holding the model below its best accuracy.</div>
-        </div>
-
-        <div class="loop-center">
-          <h2 class="loop-center-heading">Refine data. Streamline retraining. Improve accuracy.</h2>
-          <div class="loop-center-diagram">
-            <canvas id="infinityCanvas" aria-hidden="true"></canvas>
-          </div>
-        </div>
-
-        <div class="loop-card" style="grid-area:c6" data-loop-card="6" data-reveal="zoom">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">06</div>
-          <div class="loop-card-title">Re-labeling Loop</div>
-          <div class="loop-card-body">Flagged data re-enters labeling, review, and transformation in full, then lands back in the registry as a new version.</div>
-        </div>
-        <div class="loop-card" style="grid-area:c7" data-loop-card="7" data-reveal="zoom" data-reveal-delay="1">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">07</div>
-          <div class="loop-card-title">Native Connections</div>
-          <div class="loop-card-body">Connects directly to SageMaker, Vertex AI, Azure ML, and HuggingFace, predictions pull in automatically on a schedule, no manual export required.</div>
-        </div>
-        <div class="loop-card" style="grid-area:c8" data-loop-card="8" data-reveal="zoom" data-reveal-delay="2">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">08</div>
-          <div class="loop-card-title">Auto-Retrain Trigger</div>
-          <div class="loop-card-body">A flagged, relabeled data doesn't just wait for you, it can trigger retraining automatically on whichever platform the model already lives on.</div>
-        </div>
-
-        <div class="loop-card loop-card-side" style="grid-area:c9" data-loop-card="9" data-reveal="zoom">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">09</div>
-          <div class="loop-card-title">Verified Outcome</div>
-          <div class="loop-card-body">The retrained model is scored on the exact same held-out rows the old one was, so you know the fix worked, instead of assuming it did because a new version exists.</div>
-        </div>
-        <div class="loop-card loop-card-side" style="grid-area:c10" data-loop-card="10" data-reveal="zoom" data-reveal-delay="1">
-          <span class="loop-card-corner"></span>
-          <div class="loop-card-num">10</div>
-          <div class="loop-card-title">Model Update Tracking</div>
-          <div class="loop-card-body">Retrained outside the platform entirely? Report the update directly, drift and accuracy re-baseline to traffic since that update, still verified against the held-out score from before. The loop doesn't require you to stay inside it to keep proving itself.</div>
-        </div>
-      </div>
+    <div class="obf-scroll" data-reveal>
+      <svg viewBox="-44 46 1366 470" role="img" aria-label="Models produce predictions that feed Monitor, then Detect and Diagnose. Fixes go through Remediate, or Refresh when new data is needed, then Retrain and Validate, and the loop returns to Models."><defs><marker id="obfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="obf-head" d="M0 0L10 5L0 10Z"/></marker></defs><path class="obf-wire " d="M25 200V270" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M92 300H122" marker-end="url(#obfArrow)"/><path class="obf-wire is-dashed" d="M406 220V198Q406 182 390 182H276Q260 182 260 198V216" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M294 300H318" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M490 300H514" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M686 300H695Q711 300 711 284V196Q711 180 727 180H732" marker-end="url(#obfArrow)"/><path class="obf-wire is-dashed" d="M686 300H695Q711 300 711 316V404Q711 420 727 420H732" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M904 180H913Q929 180 929 196V284Q929 300 945 300H950" marker-end="url(#obfArrow)"/><path class="obf-wire is-dashed" d="M904 420H913Q929 420 929 404V316Q929 300 945 300H950" marker-end="url(#obfArrow)"/><path class="obf-wire " d="M1122 300H1146" marker-end="url(#obfArrow)"/><path class="obf-wire is-loop" d="M1234 220V86Q1234 64 1212 64H47Q25 64 25 86V145" marker-end="url(#obfArrow)"/><g class="obf-src"><rect x="-42" y="275" width="134" height="50" rx="14"/><text x="25" y="300">Predictions</text></g><g class="obf-src"><rect x="-42" y="150" width="134" height="50" rx="14"/><text x="25" y="175">Models</text></g><g class="obf-node "><rect class="obf-box" x="126" y="220" width="168" height="160" rx="18"/><rect class="obf-bar" x="188" y="233" width="44" height="4" rx="2"/><text class="obf-title" x="210" y="260">Monitor</text><path class="obf-rule" d="M148 278H272"/><text class="obf-term" x="210" y="300">Inference Ingestion</text><text class="obf-term" x="210" y="325">Ground-Truth Evaluation</text></g><g class="obf-node "><rect class="obf-box" x="322" y="220" width="168" height="160" rx="18"/><rect class="obf-bar" x="384" y="233" width="44" height="4" rx="2"/><text class="obf-title" x="406" y="260">Detect</text><path class="obf-rule" d="M344 278H468"/><text class="obf-term" x="406" y="300">Drifts</text><text class="obf-term" x="406" y="325">Failures</text><text class="obf-term" x="406" y="350">Performance Degradation</text></g><g class="obf-node "><rect class="obf-box" x="518" y="220" width="168" height="160" rx="18"/><rect class="obf-bar" x="580" y="233" width="44" height="4" rx="2"/><text class="obf-title" x="602" y="260">Diagnose</text><path class="obf-rule" d="M540 278H664"/><text class="obf-term" x="602" y="300">Root-Cause Attribution</text><text class="obf-term" x="602" y="325">Failure Analysis</text><text class="obf-term" x="602" y="350">Confidence Calibration</text></g><g class="obf-node is-fix"><rect class="obf-box" x="736" y="100" width="168" height="160" rx="18"/><rect class="obf-bar" x="798" y="113" width="44" height="4" rx="2"/><text class="obf-title" x="820" y="140">Remediate</text><path class="obf-rule" d="M758 158H882"/><text class="obf-term" x="820" y="180">HITL Review</text><text class="obf-term" x="820" y="205">Relabeling</text><text class="obf-term" x="820" y="230">Data Versioning</text></g><g class="obf-node is-fix is-new"><rect class="obf-box" x="736" y="340" width="168" height="160" rx="18"/><rect class="obf-bar" x="798" y="353" width="44" height="4" rx="2"/><text class="obf-title" x="820" y="380">Refresh</text><path class="obf-rule" d="M758 398H882"/><text class="obf-term" x="820" y="420">Covariate Shift</text><text class="obf-term" x="820" y="445">New Data Sourcing</text><text class="obf-term" x="820" y="470">Data Curation</text></g><g class="obf-node "><rect class="obf-box" x="954" y="220" width="168" height="160" rx="18"/><rect class="obf-bar" x="1016" y="233" width="44" height="4" rx="2"/><text class="obf-title" x="1038" y="260">Retrain</text><path class="obf-rule" d="M976 278H1100"/><text class="obf-term" x="1038" y="300">Training-Data Handoff</text><text class="obf-term" x="1038" y="325">Pipeline Trigger</text><text class="obf-term" x="1038" y="350">Run Tracking</text></g><g class="obf-node "><rect class="obf-box" x="1150" y="220" width="168" height="160" rx="18"/><rect class="obf-bar" x="1212" y="233" width="44" height="4" rx="2"/><text class="obf-title" x="1234" y="260">Validate</text><path class="obf-rule" d="M1172 278H1296"/><text class="obf-term" x="1234" y="300">Held-Out Evaluation</text><text class="obf-term" x="1234" y="325">Baseline Comparison</text><text class="obf-term" x="1234" y="350">Rollback</text></g></svg>
     </div>
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
+<section class="pad pi" style="padding-top:0">
   <div class="sec-inner">
     <div class="center-head" data-reveal>
-      <h2 class="sec-title">Capabilities that Define our Observability</h2>
+      <h2 class="sec-title">Performance Intelligence</h2>
     </div>
+    <ul class="pi-grid">
+      <li class="pi-card">
+        <h3>Ground-Truth Evaluation</h3>
+        <p>Predictions are reconciled with ground truth as it arrives, including delayed labels, and scored on task-native measures. Generative outputs are assessed by an AI judge.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Threshold-Regulated Health</h3>
+        <p>Performance tolerances you define set a Healthy, Warning or Degraded status. A breached limit raises an alert and initiates drift and failure detection to establish the cause.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Failure Analysis</h3>
+        <p>Errors are broken down by modality, task, class and dataset, surfacing the worst predictions and the data behind them, providing in-depth analysis of model degradation.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Calibration and Uncertainty</h3>
+        <p>Stated confidence is tested against observed accuracy, exposing overconfident predictions: the failures that bypass human review.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Temporal and Version Benchmarking</h3>
+        <p>Performance is compared across periods and model versions, so every regression is dated and every improvement is attributable.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Production Experience Signals</h3>
+        <p>User feedback, rejections and response latency are linked to model quality, aligning technical performance with business impact.</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
-    <div class="review-bento">
-      <div class="review-card" data-reveal="zoom">
-        <canvas class="review-card-canvas wf-canvas" data-wf="datahall" aria-hidden="true"></canvas>
-        <div class="review-card-title">Root-Cause Attribution Ensemble</div>
-        <div class="review-card-desc">Classifier AUC, real SHAP attribution, and embedding-space nearest-neighbor tracing run together to find exactly which feature shifted and which training rows caused it. Most platforms stop at "drift detected." This answers why.</div>
-      </div>
-
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="review-card-canvas wf-canvas" data-wf="rocket" aria-hidden="true"></canvas>
-        <div class="review-card-title">Generative Drift Vocabulary</div>
-        <div class="review-card-desc">A distinct drift model for LLMs such as  topic-cluster PSI, new-topic emergence, refusal-rate drift. Classic label PSI is meaningless for generative output, this layer measures what actually degrades.</div>
-      </div>
-
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="review-card-canvas wf-canvas" data-wf="port" aria-hidden="true"></canvas>
-        <div class="review-card-title">Multi-Modal Drift Engine</div>
-        <div class="review-card-desc">Real, distinct feature extraction per modality image, audio, video, text, document & 3D-Lidar feeding one shared statistical core: PSI, KS-test, Wasserstein distance, real KDE curves. Not one generic check pretending to cover every modality.</div>
-      </div>
-
-      <div class="review-card" data-reveal="zoom">
-        <canvas class="review-card-canvas wf-canvas" data-wf="pivot" aria-hidden="true"></canvas>
-        <div class="review-card-title">Multi-Axis Fix Validation</div>
-        <div class="review-card-desc">The same held-out rows are checked for accuracy, calibration, and fairness. A win on one that regresses another is reported as a partial fix, never hidden behind one green number.</div>
-      </div>
-
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="1">
-        <canvas class="review-card-canvas wf-canvas" data-wf="groundstation" aria-hidden="true"></canvas>
-        <div class="review-card-title">Compliance-Gated Autonomous Retrain</div>
-        <div class="review-card-desc">PII and consent enforcement extends into the automated retrain handoff, not just manual exports. An unattended pipeline that would ship unredacted PII gets silently blocked at the one step that matters, no human needed to catch it.</div>
-      </div>
-
-      <div class="review-card" data-reveal="zoom" data-reveal-delay="2">
-        <canvas class="review-card-canvas wf-canvas" data-wf="cityscan" aria-hidden="true"></canvas>
-        <div class="review-card-title">Guaranteed Stratified Hold-Out</div>
-        <div class="review-card-desc">Held-out selection is deterministic per label, every class with enough rows contributes at least one, with a 20-row floor so a rare class can't silently vanish the way a naive random split would let it.</div>
+<section class="pad dr" aria-label="Drift and fixes: data drift, concept drift, data failure">
+  <div class="sec-inner">
+    <div class="sx dr-sx">
+      <div class="sx-pin">
+        <div class="sx-card" data-reveal="zoom">
+          <div class="sx-left">
+            <div class="sx-tabs" role="tablist" aria-label="Failure types">
+              <button type="button" class="sx-tab" role="tab" id="drTab0" aria-controls="drPanel0" aria-selected="false"><span class="sx-tab-t">Data Drift</span></button>
+              <button type="button" class="sx-tab" role="tab" id="drTab1" aria-controls="drPanel1" aria-selected="false"><span class="sx-tab-t">Concept Drift</span></button>
+              <button type="button" class="sx-tab" role="tab" id="drTab2" aria-controls="drPanel2" aria-selected="false"><span class="sx-tab-t">Data Failure</span></button>
+            </div>
+          </div>
+          <div class="sx-right">
+            <div class="sx-panel" role="tabpanel" id="drPanel0" aria-labelledby="drTab0">
+              <h3 class="dr-title">Data Drift</h3>
+              <p class="dr-desc">Production inputs move beyond the model's training distribution, and accuracy erodes quietly on emerging segments. Datalier tests every field and content signal against its baseline, then closes the gap itself: it collects and generates the missing data, pre-labels it, and requests external sourcing only when needed. Every record is approved before it enters a new version for retraining.</p>
+            </div>
+            <div class="sx-panel" role="tabpanel" id="drPanel1" aria-labelledby="drTab1">
+              <h3 class="dr-title">Concept Drift</h3>
+              <p class="dr-desc">The data stays the same but its meaning changes, and the model keeps making confident decisions on outdated assumptions. Datalier identifies it when performance declines while inputs stay stable, isolates the affected classes and tasks, and routes them for label correction. The model is then retrained on the updated ground truth.</p>
+            </div>
+            <div class="sx-panel" role="tabpanel" id="drPanel2" aria-labelledby="drTab2">
+              <h3 class="dr-title">Data Failure</h3>
+              <p class="dr-desc">Corrupted inputs and incorrect labels flow silently into predictions and compound with every retraining cycle. Datalier checks every record's integrity and flags suspect labels, then quarantines the affected records without deleting them. Those records go for relabeling with HITL review, and only validated data reaches the next version.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="pad ar" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Autonomous Remediation</h2>
+    </div>
+    <ul class="pi-grid">
+      <li class="pi-card">
+        <h3>Automated Correction Rounds</h3>
+        <p>A degraded dataset opens a correction round, automatically or on approval. Prioritized records are reviewed, versioned, retrained and validated on held-out data. When relabeling stops improving results, Datalier recommends fresh data instead.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Production-Sourced Fine-Tuning Data</h3>
+        <p>Failed answers, user rewrites, preferred alternatives and corrected outputs become preference pairs and SFT examples across every modality. They're routed to Label for human confirmation and exported in standard fine-tuning formats.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Rules and Approvals</h3>
+        <p>Policies define which actions run automatically and which require sign-off, governing round size, frequency, credit limits and approval gates. No record enters a dataset without explicit approval at any stage.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Quarantine</h3>
+        <p>Suspect records are isolated from training rather than deleted. Their full evidence and lineage are kept for review, correction or reinstatement, so nothing flawed is learned and nothing is lost.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Issue Tracking</h3>
+        <p>Problems that need investigation beyond a correction round are logged and tracked to resolution, keeping a complete, auditable history of every issue raised and every action taken on each deployed model.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Programmatic Remediation</h3>
+        <p>Correction rounds, feedback and retraining triggers are available through the API, SDK and webhooks, building remediation directly into your existing MLOps and engineering workflows rather than running it alongside them.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="pad mr" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Engineered for Model Reliability &amp; Sustainability</h2>
+    </div>
+    <ul class="pi-grid mr-grid">
+      <li class="pi-card">
+        <h3>Reliable Generative AI</h3>
+        <p>Language models are measured on how they actually degrade: topic shifts, emerging subjects and changing refusal behavior. That protects customer-facing AI where accuracy alone can't see the problem.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Zero Hidden Regressions</h3>
+        <p>Every fix is validated on the same held-out records for accuracy, calibration and fairness, so an improvement in one area can't hide a regression in another.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Every Release Reversible</h3>
+        <p>Every run is measured against a promoted baseline, and you can roll back to a known-good state in one step. Model updates become controlled, low-risk decisions.</p>
+      </li>
+      <li class="pi-card">
+        <h3>Intervention Before Impact</h3>
+        <p>Shifts in the model's output distribution signal degradation before ground truth arrives, so teams act in hours, not after weeks of delayed labels.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -309,7 +387,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

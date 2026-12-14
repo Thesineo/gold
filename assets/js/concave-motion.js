@@ -89,6 +89,16 @@
     links.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { links.classList.remove('active'); });
     });
+
+    /* Platform menu: hovering, focusing or tapping a category shows its pages */
+    var cats = links.querySelectorAll('.nav-cat');
+    cats.forEach(function (cat) {
+      function open() { cats.forEach(function (c) { c.classList.toggle('is-open', c === cat); }); }
+      var btn = cat.querySelector('.nav-cat-btn');
+      btn.addEventListener('mouseenter', open);
+      btn.addEventListener('focus', open);
+      btn.addEventListener('click', open);
+    });
   }
 
   /* ── Theme toggle (light/dark, persisted) ── */

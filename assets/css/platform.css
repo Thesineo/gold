@@ -124,6 +124,26 @@ nav.nav-scrolled{background:rgba(var(--bg-rgb),0.94);box-shadow:0 1px 24px rgba(
   .nav-dropdown-panel.wide{display:block;min-width:0;padding:0 0 0 14px}
 }
 
+/* Platform menu: categories on the left, the chosen one's pages on the right */
+.nav-item:focus-within .nav-dropdown{display:block}
+.nav-dropdown.nav-platform{right:auto;left:50%;transform:translateX(-50%)}
+.nav-dropdown-panel.nav-cats{position:relative;width:560px;min-height:236px;padding:12px}
+.nav-cat-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:292px;padding:11px 14px;border:0;border-radius:6px;background:none;font:500 14px/1.35 'Inter',sans-serif;text-align:left;color:var(--text-dim);cursor:pointer}
+.nav-cat-btn::after{content:'';flex:none;width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.5}
+.nav-cat.is-open .nav-cat-btn{background:var(--elevated);color:var(--text)}
+.nav-cat-sub{display:none;position:absolute;top:12px;bottom:12px;left:316px;right:12px;padding-left:12px;border-left:1px solid var(--border)}
+.nav-cat.is-open .nav-cat-sub{display:block}
+.nav-dropdown-panel.nav-cats .nav-overview{width:292px;padding:11px 14px;font-weight:500;line-height:1.35}
+@media(max-width:768px){.nav-dropdown-panel.nav-cats .nav-overview{width:auto;padding:9px 14px 2px;font-weight:600;color:var(--text)}}
+@media(max-width:768px){
+  .nav-links{max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-dropdown.nav-platform{left:auto;transform:none}
+  .nav-dropdown-panel.nav-cats{width:auto;min-height:0;padding:0 0 0 14px}
+  .nav-cat-btn{width:auto;padding:9px 14px 2px;font-weight:600;color:var(--text);background:none!important;pointer-events:none}
+  .nav-cat-btn::after{display:none}
+  .nav-cat-sub{display:block;position:static;padding-left:10px;border-left:0}
+}
+
 /* ── Inverted section utility — theme-flipping dark/light panel, used for
    heroes and any section that wants the same dramatic contrast treatment ── */
 .invert-section{background-color:var(--invert-bg);color:var(--invert-text)}
@@ -1852,4 +1872,20 @@ a.modality-box:focus-visible{outline:2px solid var(--text);outline-offset:4px}
   .layer-hero-card.blog-cover.cover-full{min-height:0;display:flex;flex-direction:column}
   .cover-full .bg-media{position:relative;inset:auto;width:100%;padding:20px 20px 0;order:-1}
   .cover-full .layer-hero-content{max-width:100%}
+}
+
+/* Label page: task boxes around the AI engine ring */
+.engine-chips{position:absolute;z-index:2;margin:0;padding:0;list-style:none;pointer-events:none;opacity:0}
+.engine-chip{position:absolute;left:0;top:0;width:max-content;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.03em;line-height:1.35;text-align:center;color:var(--text);background:var(--bg);border:1px solid rgba(var(--text-rgb),0.22);padding:10px 16px;white-space:nowrap}
+.engine-chip::before,.engine-chip::after{content:'';position:absolute;width:4px;height:4px;background:var(--text-dimmer)}
+.engine-chip::before{top:-2px;left:-2px}
+.engine-chip::after{bottom:-2px;right:-2px}
+.engine-chips.is-compact .engine-chip{font-size:11px;padding:7px 9px;white-space:normal;max-width:104px}
+
+/* Tidy line breaks: section headings get room for one line, and no lone word
+   is left on the last line of a heading or paragraph */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media(min-width:1000px){
+  .center-head,.problem-head,.stack-head,.who-head{max-width:min(1320px,100%)}
 }

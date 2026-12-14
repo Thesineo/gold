@@ -12,14 +12,43 @@
   } catch (e) {}
 })();
 </script>
-<title>Automated labeling - Datalier | Concave AI</title>
+<title>Data Labeling & Annotation - Datalier | Concave AI</title>
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="The Label layer routes each data point to the right AI model, auto-labels above a confidence threshold, and routes everything else to human reviewers — 25 annotation types across text, image, video, and audio.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<style>
+/* Fine-Tuning Data: two plain boxes, each with a small flow diagram */
+.ft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:48px}
+.ft-card{display:flex;flex-direction:column;gap:16px;padding:32px 34px 36px;border-radius:24px;background:rgba(var(--text-rgb),0.055)}
+.ft-visual{display:flex;justify-content:center;padding:8px 0 18px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+.ft-visual svg{display:block;width:100%;max-width:480px;height:auto}
+.ft-wire{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round}
+.ft-node rect{fill:var(--bg);stroke:var(--border);stroke-width:1.5}
+.ft-node text{fill:var(--text);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+.ft-solid rect{fill:var(--text);stroke:var(--text)}
+.ft-solid text{fill:var(--bg)}
+.ft-pass rect{stroke:#17a34a}
+.ft-mark circle{fill:#17a34a}
+.ft-mark path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ft-mark text{fill:#17a34a;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;dominant-baseline:central}
+.ft-no circle{fill:#d93636}
+.ft-no text{fill:#d93636}
+.ft-fail rect{stroke:#d93636}
+.ft-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(20px,1.7vw,26px);line-height:1.3;letter-spacing:-0.02em;color:var(--text)}
+.ft-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.75;color:var(--text-dim)}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr;margin-top:32px}.ft-card{padding:24px 20px 28px}}
+/* Labeling Intelligence: six plain boxes */
+.li-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:48px 0 0;padding:0}
+.li-card{display:flex;flex-direction:column;gap:16px;padding:30px 30px 34px;border-radius:24px;background:rgba(var(--text-rgb),0.055)}
+.li-card h3{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.45vw,22px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.li-card p{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:1000px){.li-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}}
+@media(max-width:600px){.li-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -30,32 +59,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -87,9 +134,7 @@
     <div class="hero-overlay"></div>
     <div class="sec-inner layer-hero-inner">
       <div class="layer-hero-content" data-reveal="slide-left">
-        <span class="layer-hero-label">Data Layer</span>
-        <h1>Label</h1>
-        <p class="layer-hero-sub">AI engines Label HITL verifies Data guarantees Quality</p>
+        <h1>Data Labeling &amp; Annotation</h1>
       </div>
     </div>
   </div>
@@ -252,7 +297,7 @@
       <div class="layer-mobile-tagline">AI Engine</div>
       <div class="layer-mobile-name">Image / Vision</div>
       <p class="layer-mobile-desc">Spatial object detection and multi-class recognition paired with pixel-exact segmentation masks, followed by high-density landmark mapping, along with isolating facial, structural, and anatomical pose features with geometric precision.</p>
-      <div class="pill-row"><span class="pill">Classification</span><span class="pill">Object Detection</span><span class="pill">Instance Segmentation</span><span class="pill">Semantic Segmentation</span><span class="pill">Keypoint Estimation</span><span class="pill">Image Captioning</span><span class="pill">OCR</span></div>
+      <div class="pill-row"><span class="pill">Classification</span><span class="pill">Object Detection</span><span class="pill">Instance Segmentation</span><span class="pill">Semantic Segmentation</span><span class="pill">Keypoint Estimation</span><span class="pill">OCR / Text Detection</span></div>
     </div>
     <div class="layer-mobile-item">
       <div class="layer-mobile-tagline">AI Engine</div>
@@ -275,43 +320,57 @@
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
+<section class="pad ft" style="padding-top:0">
   <div class="sec-inner">
     <div class="center-head" data-reveal>
-      <h2 class="sec-title">Annotation Capabilities Supporting Beyond labeling</h2>
+      <h2 class="sec-title">Fine-Tuning Data</h2>
     </div>
-    <div class="review-bento" data-reveal="zoom">
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="drone" aria-hidden="true"></canvas>
-        <div class="review-card-title">Outcome-Driven Queue Dispatch</div>
-        <div class="review-card-desc">Automatically orders the review queue based on which edge cases will most shift model performance. Bypasses arrival-time queueing to surface critical, high-impact data points directly to reviewers first.</div>
-      </div>
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="bridge" aria-hidden="true"></canvas>
-        <div class="review-card-title">Contextual Correction Reasoning</div>
-        <div class="review-card-desc">Captures both the manual label fix and the reviewer's underlying rationale simultaneously. Every label override attaches a structured explanation to the edit, preventing ambiguous ground-truth changes.</div>
-      </div>
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="city" aria-hidden="true"></canvas>
-        <div class="review-card-title">Real-Time Inline Conflict Detection</div>
-        <div class="review-card-desc">Flags overlapping bounding boxes, conflicting annotations, or contradictory predictions directly inside the active editor view. Resolves data ambiguities in real time during review rather than discovering them later in post-hoc audits.</div>
-      </div>
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="satellite" aria-hidden="true"></canvas>
-        <div class="review-card-title">Scrutiny-Preserving Bulk Actions</div>
-        <div class="review-card-desc">Approves verified, high-confidence inferences in bulk while automatically routing uncertain edge cases to individual manual inspection. Scales throughput speed without compromising review rigor.</div>
-      </div>
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="car" aria-hidden="true"></canvas>
-        <div class="review-card-title">Visual Confidence Ranking</div>
-        <div class="review-card-desc">Visually ranks and highlights items in the queue by model uncertainty before a reviewer opens them. Allows annotators to instantly spot low-confidence inferences needing scrutiny at a glance.</div>
-      </div>
-      <div class="review-card">
-        <canvas class="review-card-canvas wf-canvas" data-wf="turbine" aria-hidden="true"></canvas>
-        <div class="review-card-title">Embedded Quality Telemetry</div>
-        <div class="review-card-desc">Embeds quality validation checks directly inside the active review queue. Continuously measures label accuracy during normal workflows without requiring separate, external audit processes.</div>
-      </div>
+    <div class="ft-grid">
+      <article class="ft-card">
+        <div class="ft-visual"><svg viewBox="0 0 510 190" role="img" aria-label="One prompt branching into Response A, marked chosen, and Response B, marked rejected"><path class="ft-wire" d="M140 95H170Q195 95 195 70Q195 45 220 45H250"/><path class="ft-wire" d="M140 95H170Q195 95 195 120Q195 145 220 145H250"/><g class="ft-node ft-solid"><rect x="10" y="69" width="130" height="52" rx="12"/><text x="75" y="95">Prompt</text></g><g class="ft-node "><rect x="250" y="19" width="140" height="52" rx="12"/><text x="320" y="45">Response A</text></g><g class="ft-node "><rect x="250" y="119" width="140" height="52" rx="12"/><text x="320" y="145">Response B</text></g><g class="ft-mark ft-yes"><circle cx="412" cy="45" r="10"/><path d="M407 45.5l3.5 3.5 6.5-7"/><text x="429" y="45">Chosen</text></g><g class="ft-mark ft-no"><circle cx="412" cy="145" r="10"/><path d="M408 141l8 8M416 141l-8 8"/><text x="429" y="145">Rejected</text></g></svg></div>
+        <h3>Preference Ranking</h3>
+        <p>Datalier automatically pairs competing model outputs, across text, images, video, audio and 3D, and sends them into labeling for comparative judgment. AI evaluators deliver the first ranking at scale through RLAIF, human reviewers confirm or overturn it through RLHF, and the resulting preference data is ready for reward modeling and direct preference optimization, with every decision preserved and versioned.</p>
+      </article>
+      <article class="ft-card">
+        <div class="ft-visual"><svg viewBox="-35 0 510 190" role="img" aria-label="A prompt and its answer, which is either approved or rejected"><path class="ft-wire" d="M140 45H240"/><path class="ft-wire" d="M310 71V89Q310 105 294 105H261Q245 105 245 121V131"/><path class="ft-wire" d="M310 71V89Q310 105 326 105H359Q375 105 375 121V131"/><g class="ft-node ft-solid"><rect x="10" y="19" width="130" height="52" rx="12"/><text x="75" y="45">Prompt</text></g><g class="ft-node "><rect x="240" y="19" width="140" height="52" rx="12"/><text x="310" y="45">Answer</text></g><g class="ft-node ft-pass"><rect x="188" y="131" width="114" height="44" rx="12"/><text x="245" y="153">Approved</text></g><g class="ft-node ft-fail"><rect x="318" y="131" width="114" height="44" rx="12"/><text x="375" y="153">Rejected</text></g></svg></div>
+        <h3>Supervised Fine-Tuning</h3>
+        <p>Datalier converts your model's predictions into prompt-and-response datasets and routes them straight into labeling. AI evaluators assess and refine each response, human experts validate edge cases and correct it, only approved pairs become fine-tuning data, teaching your models the precise behavior your domain demands. Every AI and human stage is versioned in full.</p>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="pad li" style="padding-top:0">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Labeling Intelligence</h2>
+    </div>
+    <ul class="li-grid">
+      <li class="li-card">
+        <h3>Impact-Prioritized Review</h3>
+        <p>The review queue is ordered by the potential impact of each item rather than its arrival time, bringing the most consequential edge cases to reviewers first so expert attention is spent where it moves model quality most.</p>
+      </li>
+      <li class="li-card">
+        <h3>Reasoned Corrections</h3>
+        <p>Every override captures both the corrected label and the reviewer's structured rationale, so each change to ground truth is explained, defensible and never ambiguous.</p>
+      </li>
+      <li class="li-card">
+        <h3>Inline Conflict Detection</h3>
+        <p>Overlapping annotations, contradictory labels and conflicting predictions are flagged directly within the editor, so inconsistencies are resolved during review rather than discovered later in audit.</p>
+      </li>
+      <li class="li-card">
+        <h3>Confidence-Aware Bulk Approval</h3>
+        <p>High-confidence results are approved at scale while uncertain cases are routed automatically for individual inspection, multiplying throughput without diluting review rigor.</p>
+      </li>
+      <li class="li-card">
+        <h3>Uncertainty Ranking</h3>
+        <p>Items are ranked and highlighted by model uncertainty before they are opened, so reviewers identify the cases that demand scrutiny at a glance.</p>
+      </li>
+      <li class="li-card">
+        <h3>Embedded Quality Telemetry</h3>
+        <p>Label accuracy is measured continuously within everyday review, providing a live, objective view of annotation quality without separate audit processes.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -388,7 +447,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

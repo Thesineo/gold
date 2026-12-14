@@ -17,10 +17,10 @@
 <meta name="description" content="Datalier is Concave AI's data infrastructure platform. Five data layers embedded to fine-tune raw data into production grade AI-ready data to transform, label, version, observe, and govern, data across text, image, video, and audio modalities. While streamlining model training and enhancing model accuracy in AI production in one cohesive loop.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
 <style>
 /* ── HERO (theme-following, same as homepage) ── */
 .p-hero-wrap{padding:130px var(--gutter) 0}
@@ -196,15 +196,19 @@
    Every moving dot rides its own <path> via SMIL animateMotion; the loop
    path is two half-circle arcs rather than one near-360° arc, which is
    the numerically stable way to trace a full circle in SVG path data. */
+/* ── MODEL LIFECYCLE: training, fine-tuning, re-training ── */
+.p-lifecycle{background:var(--bg)}
+.life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
+.life-card{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:360px;padding:44px 36px 32px;border-radius:20px;background:rgba(var(--text-rgb),0.055)}
+.life-title{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(18px,1.55vw,24px);line-height:1.35;letter-spacing:-0.02em;color:var(--text)}
+.life-desc{font-size:clamp(13.5px,1vw,15.5px);line-height:1.7;color:var(--text-dim)}
+@media(max-width:1020px){.life-grid{grid-template-columns:1fr;max-width:620px;margin-left:auto;margin-right:auto}.life-card{min-height:0;justify-content:flex-start;gap:20px;padding:32px 24px 28px}}
+
 .p-export{background:var(--bg)}
 .export-panel{display:grid;grid-template-columns:1fr minmax(0,640px);gap:64px;align-items:center;margin-top:56px}
 .export-visual{position:relative}
 /* same screen as the Upload section, seven destinations over two rows plus the export formats */
 .up-display.is-export{aspect-ratio:auto;flex-direction:column;padding:34px 30px}
-.export-formats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
-.export-formats-label{font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-dimmer);margin-right:6px}
-.export-formats span:not(.export-formats-label){font-size:12px;font-weight:600;color:var(--text-dim);border:1px solid var(--border);border-radius:999px;padding:5px 13px}
-.export-formats + .btn-ghost{margin-top:24px}
 .up-row.is-wrap{flex-wrap:wrap;gap:12px;row-gap:12px}
 .up-row.is-wrap .up-card{flex:0 0 calc((100% - 36px) / 4);aspect-ratio:1/0.98}
 @media(max-width:560px){.up-row.is-wrap .up-card{flex:0 0 calc((100% - 24px) / 3)}.up-display.is-export{padding:22px 16px}}
@@ -497,32 +501,50 @@
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier" class="is-current">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier" class="is-current">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -555,7 +577,7 @@
     <div class="p-hero-content">
       <span class="p-hero-eyebrow">Data Infrastructure Platform</span>
       <h1>Datalier</h1>
-      <p class="p-hero-sub">Unified data infrastructure platform embedding layers to fine tune data to be AI-ready, streamlining model training and evaluation enhancing its accuracy</p>
+      <p class="p-hero-sub">Unified data infrastructure platform to curate raw multimodal data to be AI-ready, automate remediation fix for model failure & drifts and provide cryptographic lineage & governance.</p>
       <div class="modality-hero-actions">
         <a href="https://app.theconcaveai.com/login" class="btn-primary large">Get Started →</a>
         <a href="/contact" class="btn-primary large">Book a Demo →</a>
@@ -588,6 +610,43 @@
         <p class="sec-desc">Connect Amazon S3, Google Cloud Storage, Azure Blob Storage, Hugging Face Hub, PostgreSQL, Snowflake or from any other open sources directly. Datalier validates structure, normalizes fields, and registers every data with schema metadata and source provenance before getting into any layer.</p>
         <a href="/solutions/cloud-integration/" class="btn-ghost">See Cloud Integration →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM OVERVIEW -->
+<section class="p-overview">
+  <div class="sec-inner">
+
+    <!-- Desktop (≥900px): scroll-driven, same .layer-scroll/.layer-sticky
+         mechanics as the Five Layers section above — a tall container the
+         page scrolls through while the inner panel stays pinned. Unlike
+         Five Layers (one heading swapping text), all three headings stay
+         on screen; only their emphasis changes, and the image reel on the
+         right scrolls continuously in lockstep with scroll position. -->
+    <div class="ov-scroll" id="ovScroll">
+      <div class="ov-sticky">
+        <div class="ov-sticky-inner">
+          <div class="ov-headings-col">
+            <h3 class="ov-heading-item" tabindex="0" data-index="0"><span class="ov-num">01</span><span class="ov-txt">Automated Data Curation</span></h3>
+            <h3 class="ov-heading-item" tabindex="0" data-index="1"><span class="ov-num">02</span><span class="ov-txt">Automated Remediation for Model Failure &amp; Drifts</span></h3>
+            <h3 class="ov-heading-item" tabindex="0" data-index="2"><span class="ov-num">03</span><span class="ov-txt">Cryptographic Lineage &amp; Governance</span></h3>
+          </div>
+
+          <div class="ov-visual" id="ovVisual" role="img" aria-label="Three pillars, Curation, Remediation and Governance, shown as one square that splits into three layers, then becomes circles, hexagons and triangles, and folds back into a square">
+            <canvas class="ov-morph" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile (<900px): plain stacked list, no scroll-jacking — same
+         fallback pattern as .layer-mobile above. -->
+    <div class="ov-mobile">
+      <div class="ov-morph-m" role="img" aria-label="Three pillars, Curation, Remediation and Governance, shown as one square that splits into three layers, then becomes circles, hexagons and triangles, and folds back into a square"><canvas class="ov-morph" data-auto="1" aria-hidden="true"></canvas></div>
+      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Automated Data Curation</h3></div>
+      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Automated Remediation for Model Failure &amp; Drifts</h3></div>
+      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Cryptographic Lineage &amp; Governance</h3></div>
     </div>
   </div>
 </section>
@@ -667,43 +726,6 @@
   </div>
 </section>
 
-<!-- PLATFORM OVERVIEW -->
-<section class="p-overview">
-  <div class="sec-inner">
-
-    <!-- Desktop (≥900px): scroll-driven, same .layer-scroll/.layer-sticky
-         mechanics as the Five Layers section above — a tall container the
-         page scrolls through while the inner panel stays pinned. Unlike
-         Five Layers (one heading swapping text), all three headings stay
-         on screen; only their emphasis changes, and the image reel on the
-         right scrolls continuously in lockstep with scroll position. -->
-    <div class="ov-scroll" id="ovScroll">
-      <div class="ov-sticky">
-        <div class="ov-sticky-inner">
-          <div class="ov-headings-col">
-            <h3 class="ov-heading-item" tabindex="0" data-index="0"><span class="ov-num">01</span><span class="ov-txt">Unified 5-Layer Multi-modal Fabric</span></h3>
-            <h3 class="ov-heading-item" tabindex="0" data-index="1"><span class="ov-num">02</span><span class="ov-txt">Automated Closed-Loop Remediation</span></h3>
-            <h3 class="ov-heading-item" tabindex="0" data-index="2"><span class="ov-num">03</span><span class="ov-txt">Cryptographic Lineage &amp; Governance</span></h3>
-          </div>
-
-          <div class="ov-visual" id="ovVisual" role="img" aria-label="Three pillars, Fabric, Remediation and Governance, shown as one square that splits into three layers, then becomes circles, hexagons and triangles, and folds back into a square">
-            <canvas class="ov-morph" aria-hidden="true"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile (<900px): plain stacked list, no scroll-jacking — same
-         fallback pattern as .layer-mobile above. -->
-    <div class="ov-mobile">
-      <div class="ov-morph-m" role="img" aria-label="Three pillars, Fabric, Remediation and Governance, shown as one square that splits into three layers, then becomes circles, hexagons and triangles, and folds back into a square"><canvas class="ov-morph" data-auto="1" aria-hidden="true"></canvas></div>
-      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Unified 5-Layer Multi-Modal Data Fabric</h3></div>
-      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Automated Closed-Loop Remediation</h3></div>
-      <div class="ov-mobile-group"><h3 class="ov-mobile-heading">Cryptographic Lineage &amp; Governance</h3></div>
-    </div>
-  </div>
-</section>
-
 <!-- DATA MODALITIES -->
 <section class="p-modalities pad">
   <div class="sec-inner">
@@ -773,19 +795,43 @@
   </div>
 </section>
 
+<!-- MODEL LIFECYCLE -->
+<section class="p-lifecycle pad">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <span class="sec-eyebrow">Model Lifecycle</span>
+      <h2 class="sec-title">The Complete Data Lifecycle for Model Training, Fine-Tuning and Re-training</h2>
+    </div>
+
+    <div class="life-grid">
+      <article class="life-card" data-reveal>
+        <h3 class="life-title">Model Training</h3>
+        <p class="life-desc">Raw multimodal data is cleansed, validated and safeguarded, then labeled by specialized AI engines, with confidence routing that sends special edge cases to expert review. Every data point clears rigorous quality gates, is balanced into leak-free training, validation and test sets, and is frozen as a trusted, versioned foundation for model training.</p>
+      </article>
+      <article class="life-card" data-reveal>
+        <h3 class="life-title">Model Fine-Tuning</h3>
+        <p class="life-desc">Precision-built fine-tuning data is provided automatically for every modality: supervised fine-tuning (prompt and answer) pairs and preference ranking (A vs B) pairs, produced through reinforcement learning from AI feedback and human judgment, and fully versioned. Production data continuously feeds new fine-tuning data, so your models keep learning from real-world use.</p>
+      </article>
+      <article class="life-card" data-reveal>
+        <h3 class="life-title">Model Re-Training</h3>
+        <p class="life-desc">When drift or failures emerge, Datalier traces them to their exact source, fixes them and returns rectified, relabeled and versioned data to your training platform with minimal manual intervention. Every retrained model is validated against the same held-out benchmark and released only when it outperforms its predecessor.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- EXPORT / LOOP -->
 <section class="p-export pad">
   <div class="sec-inner">
     <div class="export-panel">
       <div class="export-copy" data-reveal="slide-left">
-        <span class="sec-eyebrow">Automated Closed-Loop Remediation</span>
+        <span class="sec-eyebrow">Automated Remediation</span>
         <h2 class="sec-title">Loop that streamlines training and improves model accuracy.</h2>
         <p class="sec-desc">Export connects straight into your training infrastructure, with observability watching every production run for drifts. The moment accuracy degrades, the responsible data routes back to Datalier for rectification with no manual intervention, no broken loop.</p>
-        <div class="export-formats"><span class="export-formats-label">Export formats</span><span>.coco</span><span>.yolo</span><span>.parquet</span><span>.jsonl</span><span>imgfolder</span></div>
         <a href="/datalier/observe/" class="btn-ghost">See how the loop works →</a>
       </div>
 
-      <div class="export-visual" data-reveal="slide-right" role="img" aria-label="A screen showing where Datalier exports to: SageMaker, Vertex AI, Azure ML, Hugging Face, LangSmith, Webhook and REST API, in COCO, YOLO, Parquet, JSONL and image-folder formats">
+      <div class="export-visual" data-reveal="slide-right" role="img" aria-label="A screen showing where Datalier exports to: SageMaker, Vertex AI, Azure ML, Hugging Face, LangSmith, Webhook and REST API">
         <div class="up-screen">
           <div class="up-display is-export">
             <div class="up-row is-wrap">
@@ -1004,7 +1050,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
-<script src="/assets/js/platform-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/platform-motion.js?v=20261214e" defer></script>
 </body>
 </html>

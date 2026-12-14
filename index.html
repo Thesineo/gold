@@ -53,9 +53,9 @@
 }
 </script>
 
-<link rel="icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261127a" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261127a">
+<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
 <style>
 :root{
   --bg-rgb:250,250,248;
@@ -163,6 +163,26 @@ nav.nav-scrolled{background:rgba(var(--bg-rgb),0.94);box-shadow:0 1px 24px rgba(
   .nav-dropdown{position:static;padding-top:2px;display:block}
   .nav-dropdown-panel{border:none;box-shadow:none;padding:0 0 0 14px;background:none;min-width:0}
   .nav-dropdown-panel.wide{display:block;min-width:0;padding:0 0 0 14px}
+}
+
+/* Platform menu: categories on the left, the chosen one's pages on the right */
+.nav-item:focus-within .nav-dropdown{display:block}
+.nav-dropdown.nav-platform{right:auto;left:50%;transform:translateX(-50%)}
+.nav-dropdown-panel.nav-cats{position:relative;width:560px;min-height:236px;padding:12px}
+.nav-cat-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:292px;padding:11px 14px;border:0;border-radius:6px;background:none;font:500 14px/1.35 'Inter',sans-serif;text-align:left;color:var(--text-dim);cursor:pointer}
+.nav-cat-btn::after{content:'';flex:none;width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.5}
+.nav-cat.is-open .nav-cat-btn{background:var(--elevated);color:var(--text)}
+.nav-cat-sub{display:none;position:absolute;top:12px;bottom:12px;left:316px;right:12px;padding-left:12px;border-left:1px solid var(--border)}
+.nav-cat.is-open .nav-cat-sub{display:block}
+.nav-dropdown-panel.nav-cats .nav-overview{width:292px;padding:11px 14px;font-weight:500;line-height:1.35}
+@media(max-width:768px){.nav-dropdown-panel.nav-cats .nav-overview{width:auto;padding:9px 14px 2px;font-weight:600;color:var(--text)}}
+@media(max-width:768px){
+  .nav-links{max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-dropdown.nav-platform{left:auto;transform:none}
+  .nav-dropdown-panel.nav-cats{width:auto;min-height:0;padding:0 0 0 14px}
+  .nav-cat-btn{width:auto;padding:9px 14px 2px;font-weight:600;color:var(--text);background:none!important;pointer-events:none}
+  .nav-cat-btn::after{display:none}
+  .nav-cat-sub{display:block;position:static;padding-left:10px;border-left:0}
 }
 
 /* ── 1. HERO ── */
@@ -312,12 +332,8 @@ nav.nav-scrolled{background:rgba(var(--bg-rgb),0.94);box-shadow:0 1px 24px rgba(
 
 .platform-visual{position:relative;min-height:420px;background:rgba(var(--bg-rgb),0.03)}
 .platform-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pipeline-flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;z-index:2;padding:0 36px;gap:8px}
-.pipeline-flow::before{content:'';position:absolute;left:36px;right:36px;top:50%;height:1px;background:rgba(var(--bg-rgb),0.3);z-index:-1}
-.flow-label{position:relative;text-align:center;white-space:nowrap;background:rgba(var(--bg-rgb),0.94);color:var(--text);border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,0.12)}
-.flow-stage{font-size:clamp(14px,1.7vw,17px);font-weight:700;letter-spacing:-0.01em;padding:9px 16px}
-.flow-edge{flex:0 0 auto;font-size:clamp(11px,1.1vw,12.5px);font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-dim);padding:8px 14px;white-space:normal;max-width:90px;line-height:1.35}
-.flow-end{text-align:center}
+.pillar-stack{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:190px;align-content:center;gap:24px;padding:0 36px;margin:0;list-style:none}
+.pillar-box{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px 18px;background:rgba(var(--bg-rgb),0.94);color:var(--text);border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,0.18);font-size:clamp(16px,1.35vw,20px);font-weight:700;letter-spacing:-0.01em;line-height:1.4}
 
 @media(max-width:900px){
   .platform-panel{grid-template-columns:1fr}
@@ -326,14 +342,8 @@ nav.nav-scrolled{background:rgba(var(--bg-rgb),0.94);box-shadow:0 1px 24px rgba(
   .platform-visual{min-height:300px}
 }
 @media(max-width:560px){
-  .pipeline-flow{padding:0 18px;gap:4px}
-  .flow-stage{font-size:12px;padding:7px 11px}
-  .flow-edge{font-size:10px;max-width:60px;padding:6px 8px}
-}
-@media(max-width:400px){
-  .pipeline-flow{flex-wrap:wrap;justify-content:center;row-gap:14px}
-  .pipeline-flow::before{display:none}
-  .flow-edge{max-width:none;flex:0 0 auto}
+  .pillar-stack{grid-auto-rows:150px;gap:8px;padding:0 12px}
+  .pillar-box{padding:10px 6px;font-size:12px;border-radius:14px;overflow-wrap:anywhere}
 }
 
 /* ── 4. BEFORE/AFTER ── */
@@ -381,67 +391,37 @@ nav.nav-scrolled{background:rgba(var(--bg-rgb),0.94);box-shadow:0 1px 24px rgba(
 .stack-head{max-width:760px;margin:0 auto 60px;text-align:center}
 .stack-head .sec-eyebrow{display:block}
 .stack-title{font-family:'Inter',sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.02em;line-height:1.22}
-.stack-panel{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
-.stack-fig{max-width:520px;width:100%;margin:0 auto}
-.stk-svg{display:block;width:100%;height:auto;overflow:visible;color:var(--text)}
-.stk-svg .end{font:600 11px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:rgba(var(--text-rgb),0.5)}
-.stk-svg .beam{stroke:rgba(var(--text-rgb),0.5);stroke-width:1.2;stroke-dasharray:2 5}
-.stk-svg .pulse{fill:var(--text);animation:stkPulse 4.6s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes stkPulse{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(548px);opacity:0}}
-.stk-slab{cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease,filter .4s ease;opacity:.82}
-.stk-slab a{outline:none}
-.stk-slab .top{fill:var(--bg);fill-opacity:.94;stroke:rgba(var(--text-rgb),0.45);stroke-width:1.2;transition:stroke .3s,fill-opacity .3s}
-.stk-slab .side{fill:rgba(var(--text-rgb),0.16);stroke:rgba(var(--text-rgb),0.38);stroke-width:1;transition:fill .3s}
-.stk-slab .side-r{fill:rgba(var(--text-rgb),0.26)}
-.stk-slab .port{fill:none;stroke:rgba(var(--text-rgb),0.7);stroke-width:1.2}
-.stk-slab .num{font:700 11px 'Inter',sans-serif;letter-spacing:.08em;fill:rgba(var(--text-rgb),0.68)}
-.stk-slab .tag{font:600 12px 'Inter',sans-serif;fill:rgba(var(--text-rgb),0.72);transition:fill .3s}
-.stk-slab .lead{stroke:rgba(var(--text-rgb),0.45);stroke-width:1}
-.stk-slab.is-active{transform:translateY(-22px);opacity:1}
-.stk-slab.is-active .top{stroke:var(--text);stroke-width:1.6;fill-opacity:1}
-.stk-slab.is-active .side{fill:rgba(var(--text-rgb),0.2)}
-.stk-slab.is-active .side-r{fill:rgba(var(--text-rgb),0.34)}
-.stk-slab.is-active .tag,.stk-slab.is-active .num{fill:var(--text)}
-.stk-slab a:focus-visible .top{stroke:var(--text);stroke-width:2.6}
-.stk-slab.is-active{filter:drop-shadow(0 14px 16px rgba(0,0,0,0.22))}
-.stk-slab.is-active .top{stroke-width:2}
-.stk-slab.is-active .sv{stroke:var(--text);stroke-width:1.9}
-.stk-slab.is-active .port{stroke:var(--text);stroke-width:1.6}
-.stk-slab.is-active .tag{font-weight:700}
-:root[data-theme="dark"] .stk-slab .top{fill:#151515;fill-opacity:1}
-:root[data-theme="dark"] .stk-slab .side{fill:rgba(255,255,255,0.13)}
-:root[data-theme="dark"] .stk-slab .side-r{fill:rgba(255,255,255,0.22)}
-:root[data-theme="dark"] .stk-slab.is-active .top{fill:#1f1f1f;stroke:#fff}
-:root[data-theme="dark"] .stk-slab.is-active .side{fill:rgba(255,255,255,0.3)}
-:root[data-theme="dark"] .stk-slab.is-active .side-r{fill:rgba(255,255,255,0.5)}
-:root[data-theme="dark"] .stk-slab.is-active{filter:drop-shadow(0 0 14px rgba(255,255,255,0.38))}
-:root[data-theme="dark"] .stk-svg .pulse{filter:drop-shadow(0 0 6px rgba(255,255,255,0.9))}
-/* the tiny diagram printed on each plate (flat plane, skewed into the isometric view) */
-.sv{fill:none;stroke:rgba(var(--text-rgb),0.92);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.sv *{vector-effect:non-scaling-stroke}
-.sv .sv-dim{stroke:rgba(var(--text-rgb),0.5)}
-.sv .sv-fill{fill:var(--text);stroke:none}
-.sv .sv-dash{stroke-dasharray:5 4;animation:svDash 1.6s linear infinite}
-.sv .sv-d2{animation-delay:-.8s}
-.sv .sv-dash2{stroke-dasharray:3 5}
-.sv .sv-cell{fill:var(--text);stroke:none;animation:svCell 2.6s ease-in-out infinite}
-.sv .sv-scatter *{stroke:rgba(var(--text-rgb),0.75)}
-.sv .sv-flow{stroke-dasharray:6 4;animation:svDash 1.2s linear infinite}
-.sv .sv-wave{stroke-width:1.8}
-.sv .sv-scan{stroke:rgba(var(--text-rgb),0.9);animation:svScan 3.8s ease-in-out infinite alternate}
-.sv .sv-branch{stroke-dasharray:140;animation:svDraw 3.6s ease-in-out infinite}
-.sv .sv-pulse{transform-box:fill-box;transform-origin:center;animation:svBeat 1.8s ease-in-out infinite}
-.sv .sv-spin{transform-box:fill-box;transform-origin:center;animation:svSpin 24s linear infinite;stroke:rgba(var(--text-rgb),0.4)}
-.sv .sv-shield{stroke-width:1.8}
-.sv .sv-check{stroke-width:2.2}
-.sv .sv-box{stroke:var(--text)}
-@keyframes svDash{to{stroke-dashoffset:-18}}
-@keyframes svCell{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes svScan{from{transform:translateX(-76px)}to{transform:translateX(76px)}}
-@keyframes svDraw{0%{stroke-dashoffset:140}55%,100%{stroke-dashoffset:0}}
-@keyframes svBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
-@keyframes svSpin{to{transform:rotate(360deg)}}
-.stack-list{display:flex;flex-direction:column;gap:12px}
+.stack-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.stack-fig{max-width:700px;width:100%;margin:0 auto}
+/* Five layers as moving panes of glass */
+.stk3{display:block;width:100%;height:auto;font-family:'Inter',sans-serif;overflow:visible}
+.stk3 a{outline:none}
+.stk-pane{cursor:pointer}
+.g-pop{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease}
+.stk-pane.is-active .g-pop{transform:translateY(-24px);filter:drop-shadow(0 18px 18px rgba(0,0,0,0.22))}
+.stk-pane.is-active .g-tri{opacity:0}
+.g-scene{animation:gFloat 8s ease-in-out infinite alternate}
+@keyframes gFloat{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.g-glass{fill:rgba(var(--bg-rgb),0.28);stroke:rgba(var(--text-rgb),0.38);stroke-width:1;transition:stroke .4s,fill .4s}
+.stk-pane.is-active .g-glass{fill:rgba(var(--bg-rgb),0.96);stroke:var(--text);stroke-width:1.6}
+.stk-pane a:focus-visible .g-glass{stroke:var(--text);stroke-width:2.5}
+.g-shot{opacity:.5;transition:opacity .5s}
+.stk-pane.is-active .g-shot{opacity:1}
+/* layers in front of the chosen one turn see-through, but stay in the picture */
+.stk3:has([data-stk="1"].is-active) .stk-pane[data-stk="0"] .g-shot,.stk3:has([data-stk="2"].is-active) .stk-pane[data-stk="0"] .g-shot,.stk3:has([data-stk="2"].is-active) .stk-pane[data-stk="1"] .g-shot,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="0"] .g-shot,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="1"] .g-shot,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="2"] .g-shot,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="0"] .g-shot,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="1"] .g-shot,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="2"] .g-shot,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="3"] .g-shot{opacity:.12}
+.stk3:has([data-stk="1"].is-active) .stk-pane[data-stk="0"] .g-glass,.stk3:has([data-stk="2"].is-active) .stk-pane[data-stk="0"] .g-glass,.stk3:has([data-stk="2"].is-active) .stk-pane[data-stk="1"] .g-glass,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="0"] .g-glass,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="1"] .g-glass,.stk3:has([data-stk="3"].is-active) .stk-pane[data-stk="2"] .g-glass,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="0"] .g-glass,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="1"] .g-glass,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="2"] .g-glass,.stk3:has([data-stk="4"].is-active) .stk-pane[data-stk="3"] .g-glass{fill:rgba(var(--bg-rgb),0.08);stroke:rgba(var(--text-rgb),0.6)}
+.only-dark,:root[data-theme="dark"] .only-light{display:none}
+:root[data-theme="dark"] .only-dark{display:inline}
+.g-label{fill:rgba(var(--text-rgb),0.68);font-size:13px;font-weight:600;letter-spacing:.02em}
+.g-num{fill:rgba(var(--text-rgb),0.45);font-size:11px}
+.stk-pane.is-active .g-label{fill:var(--text)}
+.g-flow{pointer-events:none}
+.g-line{stroke:rgba(var(--text-rgb),0.55);stroke-width:1;stroke-dasharray:3 6;animation:gRun 1.1s linear infinite}
+@keyframes gRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-9}}
+.g-tri{fill:var(--bg);stroke:var(--text);stroke-width:1;stroke-linejoin:round;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.g-scene,.g-line{animation:none}}
+/* nothing may push the page sideways */
+html,body{overflow-x:clip}
 .stk-row{position:relative;display:block;padding:24px 28px;border:1px solid var(--border);border-radius:20px;background:var(--elevated);color:var(--text);text-decoration:none;overflow:hidden;transition:background .35s ease,border-color .35s ease,color .35s ease,transform .35s ease}
 .stk-row:hover{border-color:rgba(var(--text-rgb),0.34)}
 .stk-row::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(var(--bg-rgb),0.55)}
@@ -586,6 +566,13 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
 .footer-icon-link svg{width:16px;height:16px}
 .footer-bottom{border-top:1px solid var(--border);padding-top:28px;font-size:13px;color:var(--text-dimmer)}
 @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:36px}}
+/* Tidy line breaks: section headings get room for one line, and no lone word
+   is left on the last line of a heading or paragraph */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media(min-width:1000px){
+  .center-head,.problem-head,.stack-head,.who-head{max-width:min(1320px,100%)}
+}
 </style>
 </head>
 <body>
@@ -597,32 +584,50 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="/datalier">Platform</a>
     <div class="nav-item">
-      <a href="/datalier">Solutions</a>
+      <a href="/datalier">Platform</a>
+      <div class="nav-dropdown nav-platform">
+        <div class="nav-dropdown-panel nav-cats">
+          <a href="/datalier" class="nav-overview">Overview</a>
+          <div class="nav-cat is-open">
+            <button type="button" class="nav-cat-btn">Automated Data Curation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/transform">Data Transformation</a>
+              <a href="/datalier/label">Data Labeling &amp; Annotation</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Automated Remediation</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/observe">Data Observability</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Cryptographic Lineage &amp; Governance</button>
+            <div class="nav-cat-sub">
+              <a href="/datalier/version">Data Versioning &amp; Lineage</a>
+              <a href="/datalier/govern">Data Governance</a>
+            </div>
+          </div>
+          <div class="nav-cat">
+            <button type="button" class="nav-cat-btn">Integrations</button>
+            <div class="nav-cat-sub">
+              <a href="/solutions/cloud-integration">Cloud Integration</a>
+              <a href="/solutions/mlops-integration">MLOps Integration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="/solutions/images">Solutions</a>
       <div class="nav-dropdown">
-        <div class="nav-dropdown-panel wide">
-          <div>
-            <div class="nav-dropdown-group-label">Infrastructure Layers</div>
-            <a href="/datalier/transform">Data Transformation</a>
-            <a href="/datalier/label">Data Labeling &amp; Annotation</a>
-            <a href="/datalier/version">Data Versioning &amp; Lineage</a>
-            <a href="/datalier/observe">Data Observability</a>
-            <a href="/datalier/govern">Data Governance</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Modalities</div>
-            <a href="/solutions/images">Images</a>
-            <a href="/solutions/videos">Videos</a>
-            <a href="/solutions/audio">Audio</a>
-            <a href="/solutions/nlp-text">NLP/Text</a>
-            <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
-          </div>
-          <div>
-            <div class="nav-dropdown-group-label">Integration</div>
-            <a href="/solutions/cloud-integration">Cloud Integration</a>
-            <a href="/solutions/mlops-integration">MLOps Integration</a>
-          </div>
+        <div class="nav-dropdown-panel">
+          <a href="/solutions/images">Images</a>
+          <a href="/solutions/videos">Videos</a>
+          <a href="/solutions/audio">Audio</a>
+          <a href="/solutions/nlp-text">NLP/Text</a>
+          <a href="/solutions/3d-lidar">3D &amp; LiDAR</a>
         </div>
       </div>
     </div>
@@ -655,7 +660,7 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
   <div class="hero-content">
     <div class="hero-eyebrow">Data infrastructure for AI </div>
     <h1> Data Infrastructure to Empower Artificial Intelligence </h1>
-    <p class="hero-sub">Data infrastructure pioneered to empower Artificial Intelligence making it completely reliable, sustaining and governing, with focus on enriched automation and real-time quality metrics</p>
+    <p class="hero-sub">Data infrastructure pioneered to empower Artificial Intelligence making it completely reliable, sustainable and governed</p>
     <div class="hero-actions-row">
     <a href="/datalier" class="btn-ghost">Explore the Platform</a>
     <a href="/contact" class="btn-primary large">Book a Demo</a>
@@ -667,14 +672,14 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
 <section class="problem pad">
   <div class="sec-inner">
     <div class="problem-head" data-reveal>
-      <h2 class="sec-title problem-title">Build AI Models faster With low friction &amp; high automation on data operations</h2>
-      <p class="problem-note">One infrastructure replacing the norms of fragmented data operations, manual data pipelines and unmeasured data quality, to curate raw data into AI-ready data, streamline model training and evaluation, enhancing its accuracy using enriched automation and focused quality.</p>
+      <h2 class="sec-title problem-title">Build AI Models Faster With Low Friction &amp; High Automation</h2>
+      <p class="problem-note">One infrastructure that replaces fragmented data operations, manual data pipelines and unmeasured data quality. Curating raw data to be AI-ready, streamline model training & evaluation, and improve model accuracy through automation and measured quality.</p>
     </div>
 
     <div class="num-grid problem-stats">
-      <div class="num-item" data-reveal="zoom"><div class="stat-num">80%</div><div class="stat-label">of time saved, on fine-tuning process, giving you freedom to provide complete focus towards building innovative models.</div></div>
-      <div class="num-item" data-reveal="zoom" data-reveal-delay="1"><div class="stat-num">1000s Hrs</div><div class="stat-label">of hours saved on data operations and tasks in the fine tuning process.</div></div>
-      <div class="num-item" data-reveal="zoom" data-reveal-delay="2"><div class="stat-num"> 1 </div><div class="stat-label">tool replacing numerous fragmented toolchains for preparation of AI training data</div></div>
+      <div class="num-item" data-reveal="zoom"><div class="stat-num">80%</div><div class="stat-label">of time & capital  saved on data preparation for training, fine-tuning and retraining models so your team can focus on building core model architecture</div></div>
+      <div class="num-item" data-reveal="zoom" data-reveal-delay="1"><div class="stat-num">1000s Hrs</div><div class="stat-label">saved on manual data operations across the model development & production lifecycle </div></div>
+      <div class="num-item" data-reveal="zoom" data-reveal-delay="2"><div class="stat-num"> 1 </div><div class="stat-label">tool replacing numerous fragmented toolchains for handling the data operations with enriched automation during AI/ML model development</div></div>
     </div>
 
     <div class="modality-divider" data-reveal><span>Curate Multimodal Training Data</span></div>
@@ -731,20 +736,16 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
       <div class="platform-copy" data-reveal="slide-left">
         <span class="sec-eyebrow">The Platform</span>
         <h2 class="platform-title">One platform. Complete data infrastructure.</h2>
-        <p class="platform-sub">Every stage integrated to process raw data into AI-ready production data, with focus on high quality and enriched automation at one place. No fragmented toolchains, No manual pipeline and No unmeasured data. </p>
+        <p class="platform-sub">Every stage is integrated to process raw data into AI-ready production data, with focus on high quality and enriched automation at one place. No fragmented data operations, No manual data pipeline and No unmeasured data. </p>
         <a href="/datalier" class="btn-ghost platform-link">See the platform →</a>
       </div>
       <div class="platform-visual" data-reveal="slide-right">
         <canvas id="pipeline-canvas" aria-hidden="true"></canvas>
-        <div class="pipeline-flow">
-          <span class="flow-label flow-edge">Raw data</span>
-          <span class="flow-label flow-stage">Transform</span>
-          <span class="flow-label flow-stage">Label</span>
-          <span class="flow-label flow-stage">Version</span>
-          <span class="flow-label flow-stage">Observe</span>
-          <span class="flow-label flow-stage">Govern</span>
-          <span class="flow-label flow-edge flow-end">AI-ready data</span>
-        </div>
+        <ul class="pillar-stack">
+          <li class="pillar-box">Automated Data Curation</li>
+          <li class="pillar-box">Automated Remediation for Model Failures &amp; Drifts</li>
+          <li class="pillar-box">Cryptographic Data Lineage &amp; Governance</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -881,65 +882,7 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
     </div>
     <div class="stack-panel" data-reveal="zoom">
       <div class="stack-fig">
-      <svg class="stk-svg" viewBox="0 0 470 610" role="group" aria-label="Five infrastructure layers stacked, with data flowing down through each one">
-        <g transform="translate(0 24)"><line class="beam" x1="175" y1="26" x2="175" y2="576"/>
-        <g class="stk-slab" data-stk="4">
-          <a href="/datalier/govern" aria-label="Data Governance">
-            <polygon class="side" points="5,476 175,548 175,557 5,485"/><polygon class="side side-r" points="345,476 175,548 175,557 345,485"/>
-            <polygon class="top" points="175,404 345,476 175,548 5,476"/>
-            <g class="sv" transform="matrix(0.85 0.36 -0.85 0.36 175 476)"><circle class="sv-dash sv-spin" cx="0" cy="0" r="66"/><path class="sv-shield" d="M0-50L32-35V6C32 30 10 44 0 51-10 44-32 30-32 6V-35Z"/><polyline class="sv-check" points="-13,2 -3,13 17,-12"/></g>
-            <ellipse class="port" cx="175" cy="476" rx="13" ry="6"/>
-            <text class="num" x="31" y="480">05</text>
-            <line class="lead" x1="343" y1="476" x2="357" y2="476"/>
-            <text class="tag" x="363" y="480">Govern</text>
-          </a>
-        </g>
-        <g class="stk-slab" data-stk="3">
-          <a href="/datalier/observe" aria-label="Data Observability">
-            <polygon class="side" points="5,382 175,454 175,463 5,391"/><polygon class="side side-r" points="345,382 175,454 175,463 345,391"/>
-            <polygon class="top" points="175,310 345,382 175,454 5,382"/>
-            <g class="sv" transform="matrix(0.85 0.36 -0.85 0.36 175 382)"><path d="M-80 0H80" class="sv-dim sv-dash2"/><polyline class="sv-wave" points="-80,0 -62,-6 -48,8 -34,-4 -20,6 -8,-2 0,-44 8,30 18,-4 30,4 46,-6 60,2 80,0"/><circle class="sv-dash sv-d2" cx="0" cy="-44" r="9"/><line class="sv-scan" x1="0" y1="-52" x2="0" y2="52"/></g>
-            <ellipse class="port" cx="175" cy="382" rx="13" ry="6"/>
-            <text class="num" x="31" y="386">04</text>
-            <line class="lead" x1="343" y1="382" x2="357" y2="382"/>
-            <text class="tag" x="363" y="386">Observe</text>
-          </a>
-        </g>
-        <g class="stk-slab" data-stk="2">
-          <a href="/datalier/version" aria-label="Data Versioning &amp; Lineage">
-            <polygon class="side" points="5,288 175,360 175,369 5,297"/><polygon class="side side-r" points="345,288 175,360 175,369 345,297"/>
-            <polygon class="top" points="175,216 345,288 175,360 5,288"/>
-            <g class="sv" transform="matrix(0.85 0.36 -0.85 0.36 175 288)"><path d="M-80 14H80" class="sv-dim"/><path class="sv-branch" d="M-30 14C-22-30-6-34 6-34H34C46-34 52-10 54 14"/><circle class="sv-fill" cx="-70" cy="14" r="4.5"/><circle class="sv-fill" cx="-30" cy="14" r="4.5"/><circle class="sv-fill" cx="6" cy="-34" r="4.5"/><circle class="sv-fill" cx="34" cy="-34" r="4.5"/><circle class="sv-fill" cx="54" cy="14" r="4.5"/><circle class="sv-fill sv-pulse" cx="80" cy="14" r="4.5"/></g>
-            <ellipse class="port" cx="175" cy="288" rx="13" ry="6"/>
-            <text class="num" x="31" y="292">03</text>
-            <line class="lead" x1="343" y1="288" x2="357" y2="288"/>
-            <text class="tag" x="363" y="292">Version</text>
-          </a>
-        </g>
-        <g class="stk-slab" data-stk="1">
-          <a href="/datalier/label" aria-label="Data labeling">
-            <polygon class="side" points="5,194 175,266 175,275 5,203"/><polygon class="side side-r" points="345,194 175,266 175,275 345,203"/>
-            <polygon class="top" points="175,122 345,194 175,266 5,194"/>
-            <g class="sv" transform="matrix(0.85 0.36 -0.85 0.36 175 194)"><rect x="-70" y="-48" width="140" height="96" rx="4" class="sv-dim"/><circle cx="-30" cy="-5" r="14" class="sv-dim"/><rect x="10" y="-10" width="34" height="30" class="sv-dim"/><rect class="sv-box sv-dash" x="-50" y="-26" width="40" height="42"/><rect class="sv-box sv-dash sv-d2" x="2" y="-20" width="50" height="42"/><rect class="sv-fill" x="-50" y="-34" width="24" height="8"/><rect class="sv-fill" x="2" y="-28" width="20" height="8"/></g>
-            <ellipse class="port" cx="175" cy="194" rx="13" ry="6"/>
-            <text class="num" x="31" y="198">02</text>
-            <line class="lead" x1="343" y1="194" x2="357" y2="194"/>
-            <text class="tag" x="363" y="198">Label</text>
-          </a>
-        </g>
-        <g class="stk-slab" data-stk="0">
-          <a href="/datalier/transform" aria-label="Data Transformation">
-            <polygon class="side" points="5,100 175,172 175,181 5,109"/><polygon class="side side-r" points="345,100 175,172 175,181 345,109"/>
-            <polygon class="top" points="175,28 345,100 175,172 5,100"/>
-            <g class="sv" transform="matrix(0.85 0.36 -0.85 0.36 175 100)"><g class="sv-scatter"><rect x="-78" y="-34" width="14" height="9" transform="rotate(24 -71 -29)"/><rect x="-56" y="6" width="12" height="12" transform="rotate(-32 -50 12)"/><path d="M-74 30l10-3-3 11z"/><circle cx="-40" cy="-22" r="6"/><rect x="-44" y="32" width="15" height="7" transform="rotate(48 -36 35)"/></g><path class="sv-flow" d="M-14-10l12 10-12 10M2-10l12 10-12 10"/><g class="sv-cells"><rect class="sv-cell" style="animation-delay:0.00s" x="20" y="-36" width="16" height="16"/><rect class="sv-cell" style="animation-delay:0.18s" x="42" y="-36" width="16" height="16"/><rect class="sv-cell" style="animation-delay:0.36s" x="64" y="-36" width="16" height="16"/><rect class="sv-cell" style="animation-delay:0.54s" x="20" y="-12" width="16" height="16"/><rect class="sv-cell" style="animation-delay:0.72s" x="42" y="-12" width="16" height="16"/><rect class="sv-cell" style="animation-delay:0.90s" x="64" y="-12" width="16" height="16"/><rect class="sv-cell" style="animation-delay:1.08s" x="20" y="12" width="16" height="16"/><rect class="sv-cell" style="animation-delay:1.26s" x="42" y="12" width="16" height="16"/><rect class="sv-cell" style="animation-delay:1.44s" x="64" y="12" width="16" height="16"/></g></g>
-            <ellipse class="port" cx="175" cy="100" rx="13" ry="6"/>
-            <text class="num" x="31" y="104">01</text>
-            <line class="lead" x1="343" y1="100" x2="357" y2="100"/>
-            <text class="tag" x="363" y="104">Transform</text>
-          </a>
-        </g>
-        <circle class="pulse" cx="175" cy="26" r="4"/></g>
-      </svg>
+      <svg class="stk3" viewBox="0 62 668 486" role="group" aria-label="Five infrastructure layers as panes, joined by straight data lines"><g class="g-scene"><g class="stk-pane" data-stk="4"><a href="/datalier/govern" aria-label="Govern"><g class="g-pop"><g transform="matrix(1 0.3 0 1 316 94)"><rect class="g-glass" width="330" height="208" rx="14"/><g class="g-shot"><svg x="8" y="36" width="314" height="164" viewBox="0 0 314 164"><image class="only-dark" href="/imgbgm/govern-flow-dark.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/><image class="only-light" href="/imgbgm/govern-flow-bright.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/></svg></g><path class="g-tri" d="M16 47L25 52L16 57Z"/><path class="g-tri" d="M16 115L25 120L16 125Z"/><path class="g-tri" d="M16 183L25 188L16 193Z"/><path class="g-tri" d="M92 23L101 28L92 33Z"/><path class="g-tri" d="M306 15L315 20L306 25Z"/><path class="g-tri" d="M314 79L323 84L314 89Z"/><path class="g-tri" d="M314 145L323 150L314 155Z"/><path class="g-tri" d="M232 197L241 202L232 207Z"/><path class="g-tri" d="M124 197L133 202L124 207Z"/><text class="g-label" x="16" y="24"><tspan class="g-num">05</tspan><tspan dx="8">Govern</tspan></text></g></g></a></g><g class="g-flow" aria-hidden="true"><line class="g-line" x1="262.0" y1="186.0" x2="336.0" y2="152.0"/><line class="g-line" x1="262.0" y1="254.0" x2="336.0" y2="220.0"/><line class="g-line" x1="262.0" y1="322.0" x2="336.0" y2="288.0"/><line class="g-line" x1="338.0" y1="184.8" x2="412.0" y2="150.8"/><line class="g-line" x1="552.0" y1="241.0" x2="626.0" y2="207.0"/><line class="g-line" x1="560.0" y1="307.4" x2="634.0" y2="273.4"/><line class="g-line" x1="560.0" y1="373.4" x2="634.0" y2="339.4"/><line class="g-line" x1="478.0" y1="400.8" x2="552.0" y2="366.8"/><line class="g-line" x1="370.0" y1="368.4" x2="444.0" y2="334.4"/></g><g class="stk-pane" data-stk="3"><a href="/datalier/observe" aria-label="Observe"><g class="g-pop"><g transform="matrix(1 0.3 0 1 242 128)"><rect class="g-glass" width="330" height="208" rx="14"/><g class="g-shot"><svg x="8" y="36" width="314" height="164" viewBox="0 0 314 164"><image class="only-dark" href="/imgbgm/observe-main-dark.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/><image class="only-light" href="/imgbgm/observe-main-bright.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/></svg></g><path class="g-tri" d="M16 47L25 52L16 57Z"/><path class="g-tri" d="M16 115L25 120L16 125Z"/><path class="g-tri" d="M16 183L25 188L16 193Z"/><path class="g-tri" d="M92 23L101 28L92 33Z"/><path class="g-tri" d="M306 15L315 20L306 25Z"/><path class="g-tri" d="M314 79L323 84L314 89Z"/><path class="g-tri" d="M314 145L323 150L314 155Z"/><path class="g-tri" d="M232 197L241 202L232 207Z"/><path class="g-tri" d="M124 197L133 202L124 207Z"/><text class="g-label" x="16" y="24"><tspan class="g-num">04</tspan><tspan dx="8">Observe</tspan></text></g></g></a></g><g class="g-flow" aria-hidden="true"><line class="g-line" x1="188.0" y1="220.0" x2="262.0" y2="186.0"/><line class="g-line" x1="188.0" y1="288.0" x2="262.0" y2="254.0"/><line class="g-line" x1="188.0" y1="356.0" x2="262.0" y2="322.0"/><line class="g-line" x1="264.0" y1="218.8" x2="338.0" y2="184.8"/><line class="g-line" x1="478.0" y1="275.0" x2="552.0" y2="241.0"/><line class="g-line" x1="486.0" y1="341.4" x2="560.0" y2="307.4"/><line class="g-line" x1="486.0" y1="407.4" x2="560.0" y2="373.4"/><line class="g-line" x1="404.0" y1="434.8" x2="478.0" y2="400.8"/><line class="g-line" x1="296.0" y1="402.4" x2="370.0" y2="368.4"/></g><g class="stk-pane" data-stk="2"><a href="/datalier/version" aria-label="Version"><g class="g-pop"><g transform="matrix(1 0.3 0 1 168 162)"><rect class="g-glass" width="330" height="208" rx="14"/><g class="g-shot"><svg x="8" y="36" width="314" height="164" viewBox="0 0 314 164"><image class="only-dark" href="/imgbgm/version-main-dark.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/><image class="only-light" href="/imgbgm/version-main-bright.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/></svg></g><path class="g-tri" d="M16 47L25 52L16 57Z"/><path class="g-tri" d="M16 115L25 120L16 125Z"/><path class="g-tri" d="M16 183L25 188L16 193Z"/><path class="g-tri" d="M92 23L101 28L92 33Z"/><path class="g-tri" d="M306 15L315 20L306 25Z"/><path class="g-tri" d="M314 79L323 84L314 89Z"/><path class="g-tri" d="M314 145L323 150L314 155Z"/><path class="g-tri" d="M232 197L241 202L232 207Z"/><path class="g-tri" d="M124 197L133 202L124 207Z"/><text class="g-label" x="16" y="24"><tspan class="g-num">03</tspan><tspan dx="8">Version</tspan></text></g></g></a></g><g class="g-flow" aria-hidden="true"><line class="g-line" x1="114.0" y1="254.0" x2="188.0" y2="220.0"/><line class="g-line" x1="114.0" y1="322.0" x2="188.0" y2="288.0"/><line class="g-line" x1="114.0" y1="390.0" x2="188.0" y2="356.0"/><line class="g-line" x1="190.0" y1="252.8" x2="264.0" y2="218.8"/><line class="g-line" x1="404.0" y1="309.0" x2="478.0" y2="275.0"/><line class="g-line" x1="412.0" y1="375.4" x2="486.0" y2="341.4"/><line class="g-line" x1="412.0" y1="441.4" x2="486.0" y2="407.4"/><line class="g-line" x1="330.0" y1="468.8" x2="404.0" y2="434.8"/><line class="g-line" x1="222.0" y1="436.4" x2="296.0" y2="402.4"/></g><g class="stk-pane" data-stk="1"><a href="/datalier/label" aria-label="Label"><g class="g-pop"><g transform="matrix(1 0.3 0 1 94 196)"><rect class="g-glass" width="330" height="208" rx="14"/><g class="g-shot"><svg x="8" y="36" width="314" height="164" viewBox="0 0 314 164"><image class="" href="/imgbgm/flow-label.jpg" width="314" height="164" preserveAspectRatio="xMidYMid slice"/></svg></g><path class="g-tri" d="M16 47L25 52L16 57Z"/><path class="g-tri" d="M16 115L25 120L16 125Z"/><path class="g-tri" d="M16 183L25 188L16 193Z"/><path class="g-tri" d="M92 23L101 28L92 33Z"/><path class="g-tri" d="M306 15L315 20L306 25Z"/><path class="g-tri" d="M314 79L323 84L314 89Z"/><path class="g-tri" d="M314 145L323 150L314 155Z"/><path class="g-tri" d="M232 197L241 202L232 207Z"/><path class="g-tri" d="M124 197L133 202L124 207Z"/><text class="g-label" x="16" y="24"><tspan class="g-num">02</tspan><tspan dx="8">Label</tspan></text></g></g></a></g><g class="g-flow" aria-hidden="true"><line class="g-line" x1="40.0" y1="288.0" x2="114.0" y2="254.0"/><line class="g-line" x1="40.0" y1="356.0" x2="114.0" y2="322.0"/><line class="g-line" x1="40.0" y1="424.0" x2="114.0" y2="390.0"/><line class="g-line" x1="116.0" y1="286.8" x2="190.0" y2="252.8"/><line class="g-line" x1="330.0" y1="343.0" x2="404.0" y2="309.0"/><line class="g-line" x1="338.0" y1="409.4" x2="412.0" y2="375.4"/><line class="g-line" x1="338.0" y1="475.4" x2="412.0" y2="441.4"/><line class="g-line" x1="256.0" y1="502.8" x2="330.0" y2="468.8"/><line class="g-line" x1="148.0" y1="470.4" x2="222.0" y2="436.4"/></g><g class="stk-pane" data-stk="0"><a href="/datalier/transform" aria-label="Transform"><g class="g-pop"><g transform="matrix(1 0.3 0 1 20 230)"><rect class="g-glass" width="330" height="208" rx="14"/><g class="g-shot"><svg x="8" y="36" width="314" height="164" viewBox="0 0 314 164"><image class="only-dark" href="/imgbgm/tranform-main-dark.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/><image class="only-light" href="/imgbgm/transform-main-bright.png" width="314" height="164" preserveAspectRatio="xMinYMin slice"/></svg></g><path class="g-tri" d="M16 47L25 52L16 57Z"/><path class="g-tri" d="M16 115L25 120L16 125Z"/><path class="g-tri" d="M16 183L25 188L16 193Z"/><path class="g-tri" d="M92 23L101 28L92 33Z"/><path class="g-tri" d="M306 15L315 20L306 25Z"/><path class="g-tri" d="M314 79L323 84L314 89Z"/><path class="g-tri" d="M314 145L323 150L314 155Z"/><path class="g-tri" d="M232 197L241 202L232 207Z"/><path class="g-tri" d="M124 197L133 202L124 207Z"/><text class="g-label" x="16" y="24"><tspan class="g-num">01</tspan><tspan dx="8">Transform</tspan></text></g></g></a></g></g></svg>
       </div>
       <div class="stack-list">
           <a class="stk-row" href="/datalier/transform" data-stk="0">
@@ -998,7 +941,7 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
 <section class="closed-loop pad">
   <div class="sec-inner">
     <div class="loop-head" data-reveal>
-      <h2 class="loop-heading">Don't restrict yourself to AI-ready data. Go further and close the loop by training and evaluating model</h2>
+      <h2 class="loop-heading">Don't restrict yourself to AI-ready data. Go further and fix model failures and drift at the source</h2>
     </div>
     <div class="loop-layout">
       <div class="loop-diagram" data-reveal="slide-left">
@@ -1025,8 +968,8 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
 <section class="who pad">
   <div class="sec-inner">
     <div class="who-head" data-reveal>
-      <h2 class="who-heading">Built for the teams shipping world class production AI.</h2>
-      <p class="who-sub">3–5× faster Data and ML Ops, one platform instead of seven disconnected tools for the ML Engineering, Data Operations, and AI Product Teams running AI at Enterprise scale.</p>
+      <h2 class="who-heading">Built for the teams shipping world class production models.</h2>
+      <p class="who-sub">Infrastructure replacing fragmented tool chains, for ML engineering, Data Operations and AI Product teams to build world class production models that are reliable, sustainable and governed, powering industries across the globe</p>
     </div>
   </div>
 
@@ -1132,6 +1075,6 @@ footer{background:var(--bg);color:var(--text);padding:80px 0 32px;border-top:1px
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261127a" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
 </body>
 </html>

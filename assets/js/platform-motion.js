@@ -272,17 +272,15 @@
      visually a clean "unfurl") from its tilted orientation into a flat
      disc facing the viewer, while rings 1-3 fade out. Once flattened, ring
      0 stops tumbling with the scene (its own rotation contribution eases
-     to zero) and instead the task-name chips positioned around its
-     circumference orbit independently — that's the "rotating round in
-     circle" motion — so labels stay flat and legible instead of tumbling
-     edge-on. Switching engines swaps the chip set with a quick crossfade;
+     to zero) and the task names revolve slowly around its circumference as
+     HTML boxes, so they stay flat and sharp. Switching engines swaps the chip set with a quick crossfade;
      it does not re-collapse back into the 3D sphere (only the intro slide
      does that). All bounds verified numerically before shipping — see the
      scratch harness this was built against. */
   var ENGINE_SLIDES = [
     { intro: true, tagline: 'AI Engine', heading: 'The AI Engines', desc: 'Five specialized modality families routing each item to the right kind of intelligence labeling engine text, vision, video, audio, and 3D / LiDAR, each producing its own labeling confidence score.', tasks: [] },
     { intro: false, tagline: 'AI Engine', heading: 'Text', desc: 'Advanced NLP understanding optimized for complex labeling tasks performing entity recognition, preference ranking, document summarization, question answering, and relational mapping.', tasks: ['RLHF Preference', 'Named Entity Recognition', 'Classification', 'Summarization', 'Extractive QA', 'Relation Extraction'] },
-    { intro: false, tagline: 'AI Engine', heading: 'Image / Vision', desc: 'Spatial object detection and multi-class recognition paired with pixel-exact segmentation masks, followed by high-density landmark mapping, along with isolating facial, structural, and anatomical pose features with geometric precision.', tasks: ['Classification', 'Object Detection', 'Instance Segmentation', 'Semantic Segmentation', 'Keypoint Estimation', 'Image Captioning', 'OCR'] },
+    { intro: false, tagline: 'AI Engine', heading: 'Image / Vision', desc: 'Spatial object detection and multi-class recognition paired with pixel-exact segmentation masks, followed by high-density landmark mapping, along with isolating facial, structural, and anatomical pose features with geometric precision.', tasks: ['Classification', 'Object Detection', 'Instance Segmentation', 'Semantic Segmentation', 'Keypoint Estimation', 'OCR / Text Detection'] },
     { intro: false, tagline: 'AI Engine', heading: 'Video', desc: 'High-resolution frame extraction combined with motion tracking and temporal segmentation with pixel-level instance masks are persistently tracked across consecutive frames to maintain complete target continuity.', tasks: ['Classification', 'Object Tracking', 'Instance Segmentation', 'Temporal Segmentation', 'Per-Frame Annotation', 'Pose Tracking'] },
     { intro: false, tagline: 'AI Engine', heading: 'Audio', desc: 'Precise, word-level speech transcription with exact timestamps along with advanced acoustic analysis decoding speaker diarization, emotional registry, dynamic tones, and subtle background event sounds.', tasks: ['Transcription', 'Speaker Diarization', 'Sound Event Detection', 'Classification', 'Emotion Detection', 'Audio Segmentation'] },
     { intro: false, tagline: 'AI Engine', heading: '3D & LiDAR', desc: 'Point-cloud native spatial understanding combining volumetric object detection with persistent multi-frame tracking, dense semantic segmentation, cross-sensor fusion, and scan-to-scan registration for consistent world-frame alignment.', tasks: ['3D Object Detection', '3D Object Tracking', 'Segmentation', 'Sensor Fusion', 'Scan Registration'] }
@@ -327,9 +325,52 @@
     var sceneRotY = 0;
     var flatten = 0, targetFlatten = 0;
     var taskAlpha = 0, targetTaskAlpha = 0;
-    var orbitAngle = 0;
     var activeIndex = -1;
     var currentTasks = [];
+
+    /* Task names are real HTML boxes over the canvas (same look as the home
+       page's Closed Loop nodes), so the text stays sharp at any pixel density. */
+    var chips = document.createElement('ul');
+    chips.className = 'engine-chips';
+    canvas.parentNode.appendChild(chips);
+    if (getComputedStyle(canvas.parentNode).position === 'static') canvas.parentNode.style.position = 'relative';
+    var chipKey = '';
+    var orbitAngle = 0;
+
+    /* radius of the flattened ring: large, but leaving room for the boxes */
+    function flatRadius() {
+      return Math.max(Math.min(W, H) * 0.24, Math.min(H * 0.4, W / 2 - 96));
+    }
+
+    function layoutChips() {
+      var key = [W, H, canvas.offsetLeft, canvas.offsetTop, currentTasks.join('|')].join(',');
+      if (key === chipKey) return;
+      chipKey = key;
+      var R2 = flatRadius(), n = currentTasks.length;
+      chips.style.left = canvas.offsetLeft + 'px';
+      chips.style.top = canvas.offsetTop + 'px';
+      chips.style.width = W + 'px';
+      chips.style.height = H + 'px';
+      chips.classList.toggle('is-compact', R2 < 200);
+      chips.textContent = '';
+      currentTasks.forEach(function (label) {
+        var li = document.createElement('li');
+        li.className = 'engine-chip';
+        li.textContent = label;
+        chips.appendChild(li);
+      });
+      placeChips();
+    }
+
+    /* each box keeps its place on the ring while the whole set turns */
+    function placeChips() {
+      var R2 = flatRadius(), n = chips.children.length;
+      for (var i = 0; i < n; i++) {
+        var theta = Math.PI / 2 - ((2 * Math.PI) / n) * i - orbitAngle;
+        var x = W / 2 + Math.cos(theta) * R2, y = H / 2 - Math.sin(theta) * R2;
+        chips.children[i].style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
+      }
+    }
 
     function drawRing(pts, rgb, alpha) {
       if (alpha <= 0.01) return;
@@ -364,39 +405,20 @@
       var pts0 = [];
       for (var s0 = 0; s0 <= SEG; s0++) {
         var theta0 = (s0 / SEG) * Math.PI * 2;
-        pts0.push(project(rotateY(blendedRing0(theta0, flatten, 1), ring0RotY), cx, cy, R));
+        pts0.push(project(rotateY(blendedRing0(theta0, flatten, 1), ring0RotY), cx, cy, lerp(R, flatRadius(), flatten)));
       }
-      drawRing(pts0, rgb, 0.35 + flatten * 0.25);
+      drawRing(pts0, rgb, 0.35 - flatten * 0.15);
 
-      if (taskAlpha > 0.01 && currentTasks.length) {
-        var n = currentTasks.length;
-        for (var i = 0; i < n; i++) {
-          var theta1 = ((2 * Math.PI) / n) * i + orbitAngle;
-          var lp = project(rotateY(blendedRing0(theta1, flatten, 1.1), ring0RotY), cx, cy, R);
-          var label = currentTasks[i];
-          ctx.font = "600 10px 'Inter', sans-serif";
-          var textW = ctx.measureText(label).width;
-          var padX = 10, padY = 7;
-          var boxW = textW + padX * 2, boxH = 14 + padY;
-          var bx = lp.x - boxW / 2, by = lp.y - boxH / 2;
-          ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (taskAlpha * 0.06).toFixed(2) + ')';
-          ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (taskAlpha * 0.35).toFixed(2) + ')';
-          ctx.lineWidth = 1;
-          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 7); ctx.fill(); ctx.stroke(); }
-          else { ctx.fillRect(bx, by, boxW, boxH); ctx.strokeRect(bx, by, boxW, boxH); }
-          ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + taskAlpha.toFixed(2) + ')';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(label, lp.x, by + boxH / 2 + 1);
-        }
-      }
+      layoutChips();
+      placeChips();
+      chips.style.opacity = taskAlpha.toFixed(2);
     }
 
     function tick() {
       requestAnimationFrame(tick);
       if (!prefersReduced) {
         sceneRotY += 0.0032;
-        orbitAngle += 0.0055;
+        orbitAngle += 0.002;   /* about one turn every 50 seconds */
       }
       var fDiff = targetFlatten - flatten;
       flatten += fDiff * (prefersReduced ? 1 : 0.06);
@@ -2860,7 +2882,7 @@
   function initOverviewMorph() {
     var canvases = document.querySelectorAll('.ov-morph');
     if (!canvases.length) return;
-    var NAMES = ['Fabric', 'Remediation', 'Governance'], NP = 108;
+    var NAMES = ['Curation', 'Remediation', 'Governance'], NP = 108;
     canvases.forEach(function (canvas) {
       var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1, running = false, t0 = performance.now(), hover = -1;
       var scope = canvas.closest('.ov-scroll');
