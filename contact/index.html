@@ -16,10 +16,10 @@
 <meta property="og:site_name" content="Concave AI" />
 <meta name="description" content="Get in touch with Concave AI. Tell us about your data, and we'll get back to you within 48 hours.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/logo.png?v=20261214e" type="image/png">
-<link rel="shortcut icon" href="/logo.png?v=20261214e" type="image/png">
-<link rel="apple-touch-icon" href="/logo.png?v=20261214e">
-<link rel="stylesheet" href="/assets/css/platform.css?v=20261214e">
+<link rel="icon" href="/logo.png?v=20261222a" type="image/png">
+<link rel="shortcut icon" href="/logo.png?v=20261222a" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png?v=20261222a">
+<link rel="stylesheet" href="/assets/css/platform.css?v=20261222a">
 </head>
 <body>
 
@@ -78,6 +78,7 @@
       </div>
     </div>
     <a href="/resources">Resources</a>
+    <a href="/pricing">Pricing</a>
     <div class="nav-item">
       <a href="/company/about">Company</a>
       <div class="nav-dropdown">
@@ -101,9 +102,7 @@
 <section class="contact-section">
   <div class="contact-grid">
     <div class="contact-form-col">
-      <span class="sec-eyebrow">Contact</span>
-      <h1 class="contact-heading">Let's talk about your data.</h1>
-      <p class="contact-sub">Tell us a bit about what you're working on. We'll get back to you within 48 hours.</p>
+      <h1 class="contact-heading">Contact Concave AI</h1>
 
       <form class="contact-form" id="contactForm" novalidate>
         <div class="form-row">
@@ -147,6 +146,8 @@
         </div>
 
         <div class="contact-error" id="contactError">Something went wrong sending your message. Please try again, or email us directly at <a href="mailto:hello@theconcaveai.com" style="color:inherit">hello@theconcaveai.com</a>.</div>
+
+        <p class="contact-legal">By submitting, you agree to our <a href="https://app.theconcaveai.com/legal/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="https://app.theconcaveai.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
 
         <button type="submit" class="btn-primary large contact-submit" id="contactSubmit">Submit</button>
       </form>
@@ -207,6 +208,7 @@
           <a href="/company/about">About</a>
           <a href="/careers">Careers</a>
           <a href="/resources">Resources</a>
+          <a href="/pricing">Pricing</a>
           <a href="/contact">Contact</a>
         </div>
       </div>
@@ -223,13 +225,13 @@
   </div>
 </footer>
 
-<script src="/assets/js/concave-motion.js?v=20261214e" defer></script>
+<script src="/assets/js/concave-motion.js?v=20261222a" defer></script>
 <script>
 (function(){
-  // Backend workflow endpoint. POSTs the form as JSON to the Make.com
-  // scenario that owns the auto-reply to the submitter and the internal
-  // notification email — nothing about that workflow lives on this page.
-  var CONTACT_WEBHOOK_URL = 'https://hook.eu2.make.com/acsgifyuq7e8nlwih51eol3vd7wcmg77';
+  // Lead intake endpoint (Cloudflare Worker). POSTs the form as JSON to the
+  // Worker, which sends the confirmation, the team email and the CRM row. Nothing
+  // about that workflow lives on this page.
+  var CONTACT_WEBHOOK_URL = 'https://concave-lead-intake.theconcaveai.workers.dev';
 
   function init(){
     var form = document.getElementById('contactForm');

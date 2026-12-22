@@ -1,0 +1,13 @@
+name = "concave-lead-intake"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+FROM_EMAIL = "Concave AI <hello@theconcaveai.com>"
+REPLY_TO = "hello@theconcaveai.com"
+# Comma separated. Every address gets the internal notification.
+TEAM_EMAILS = "team@theconcaveai.com"
+ALLOWED_ORIGINS = "https://theconcaveai.com,https://www.theconcaveai.com"
+
+# Secrets (set with `npx wrangler secret put NAME`, never written in this file):
+#   RESEND_API_KEY, NOTION_TOKEN, NOTION_DATABASE_ID
