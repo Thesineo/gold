@@ -1413,7 +1413,6 @@
     initLoopCanvas(document.querySelector('.loop-canvas'));
     initHeroMosaic();
     initTaskFlashcards();
-    initParticleField('hero-canvas', 'flow');
   }
 
   if (document.readyState === 'loading') {
