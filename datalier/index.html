@@ -453,6 +453,14 @@
 }
 
 /* ── WHY DATALIER ── */
+.p-tour{background:var(--bg);scroll-margin-top:40px}
+.tour-panel{max-width:none;margin:0 auto;padding:20px;border-radius:28px;background:var(--elevated)}
+.tour-frame{width:100%;margin:0 auto;background:var(--scr-bezel);border-radius:30px;padding:16px;box-shadow:var(--scr-shadow)}
+.tour-screen{position:relative;width:100%;height:clamp(560px,50vw,750px);border-radius:16px;background:var(--scr-display);overflow:hidden}
+.tour-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:16px}
+.p-tour .sec-desc{margin-left:auto;margin-right:auto}
+.tour-note{margin:18px 0 2px;text-align:center;font-size:14px;line-height:1.6;color:var(--text-dim)}
+@media(max-width:768px){.tour-panel{padding:10px;border-radius:20px}.tour-frame{border-radius:22px;padding:10px}.tour-screen{height:auto;aspect-ratio:4/5;border-radius:12px}.tour-screen iframe{border-radius:12px}}
 .p-best{background:var(--bg)}
 .best-panel{background:var(--elevated);border-radius:24px;padding:60px;display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;margin-top:56px}
 .best-copy .sec-eyebrow{margin-bottom:14px}
@@ -937,6 +945,24 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT TOUR -->
+<section class="p-tour pad" id="tour">
+  <div class="sec-inner">
+    <div class="center-head" data-reveal>
+      <h2 class="sec-title">Explore Datalier</h2>
+      <p class="sec-desc">Interact Hands-On with the Robust Data Infrastructure</p>
+    </div>
+    <div class="tour-panel" data-reveal>
+      <div class="tour-frame">
+        <div class="tour-screen">
+          <iframe src="https://app.theconcaveai.com/explore" title="Datalier interactive demo" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+      </div>
+      <p class="tour-note">Prefer a walkthrough with our team? <a href="/contact" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Book a demo</a>.</p>
     </div>
   </div>
 </section>
