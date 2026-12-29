@@ -516,9 +516,20 @@ html,body{overflow-x:clip}
 .who-block-desc{font-size:14px;line-height:1.6;color:rgba(var(--text-rgb),0.82);max-width:340px;margin-top:12px}
 .who-block-link{margin-top:18px;font-size:13px;font-weight:600;color:var(--text)}
 
+/* Equal-size team cards: no accordion, all copy always visible */
+.who-even{gap:20px}
+.who-even .who-block,.who-even .who-block.is-active{flex:1 1 0 !important;min-width:0;border-radius:24px;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .4s ease}
+.who-even .who-block:hover{transform:translateY(-6px);border-color:rgba(var(--text-rgb),0.35);box-shadow:0 22px 50px -24px rgba(var(--text-rgb),0.35)}
+.who-even .who-block-vertical{display:none}
+.who-even .who-block-expanded{opacity:1;pointer-events:auto;padding:36px}
+.who-even .who-block-name{font-size:26px;white-space:normal}
+.who-even .who-block-desc{font-size:15px;max-width:360px;margin-top:14px}
+
 @media(max-width:900px){
   .who-blocks{flex-direction:column;height:auto;gap:12px;padding:0 32px}
-  .who-block{flex:none !important;min-height:220px;display:flex;flex-direction:column}
+  .who-block,.who-even .who-block,.who-even .who-block.is-active{flex:none !important;min-height:220px;display:flex;flex-direction:column}
+  .who-even .who-block:hover{transform:none}
+  .who-even .who-block-expanded{padding:26px}
   .who-block-vertical{display:none}
   .who-block-expanded{position:static;opacity:1;pointer-events:auto;padding:26px;margin-top:auto}
   .who-block-name{white-space:normal}
@@ -974,7 +985,7 @@ p,li{text-wrap:pretty}
     </div>
   </div>
 
-  <div class="who-blocks">
+  <div class="who-blocks who-even">
     <div class="who-block" data-reveal="zoom">
       <canvas class="who-canvas" data-icon="network" aria-hidden="true"></canvas>
       <span class="who-block-vertical">ML Engineering Teams</span>
