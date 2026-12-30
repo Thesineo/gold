@@ -11,37 +11,37 @@
 
   <!-- Datalier (platform) -->
   <url>
-    <loc>https://theconcaveai.com/datalier</loc>
-    <lastmod>2026-11-08</lastmod>
+    <loc>https://theconcaveai.com/datalier/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/datalier/transform</loc>
+    <loc>https://theconcaveai.com/datalier/transform/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/datalier/label</loc>
+    <loc>https://theconcaveai.com/datalier/label/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/datalier/version</loc>
+    <loc>https://theconcaveai.com/datalier/version/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/datalier/observe</loc>
+    <loc>https://theconcaveai.com/datalier/observe/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/datalier/govern</loc>
+    <loc>https://theconcaveai.com/datalier/govern/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -49,31 +49,31 @@
 
   <!-- Solutions: Modalities -->
   <url>
-    <loc>https://theconcaveai.com/solutions/images</loc>
+    <loc>https://theconcaveai.com/solutions/images/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/solutions/videos</loc>
+    <loc>https://theconcaveai.com/solutions/videos/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/solutions/audio</loc>
+    <loc>https://theconcaveai.com/solutions/audio/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/solutions/nlp-text</loc>
+    <loc>https://theconcaveai.com/solutions/nlp-text/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/solutions/3d-lidar</loc>
+    <loc>https://theconcaveai.com/solutions/3d-lidar/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -81,13 +81,13 @@
 
   <!-- Solutions: Integration -->
   <url>
-    <loc>https://theconcaveai.com/solutions/cloud-integration</loc>
+    <loc>https://theconcaveai.com/solutions/cloud-integration/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/solutions/mlops-integration</loc>
+    <loc>https://theconcaveai.com/solutions/mlops-integration/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -95,13 +95,13 @@
 
   <!-- Company -->
   <url>
-    <loc>https://theconcaveai.com/company/about</loc>
+    <loc>https://theconcaveai.com/company/about/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/careers</loc>
+    <loc>https://theconcaveai.com/careers/</loc>
     <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -109,97 +109,97 @@
 
   <!-- Blog -->
   <url>
-    <loc>https://theconcaveai.com/resources</loc>
+    <loc>https://theconcaveai.com/resources/</loc>
     <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/hidden-tax-on-enterprise-ai</loc>
+    <loc>https://theconcaveai.com/resources/hidden-tax-on-enterprise-ai/</loc>
     <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/anatomy-of-a-silent-failure</loc>
+    <loc>https://theconcaveai.com/resources/anatomy-of-a-silent-failure/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/stop-changing-models</loc>
+    <loc>https://theconcaveai.com/resources/stop-changing-models/</loc>
     <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/ai-ready-data</loc>
+    <loc>https://theconcaveai.com/resources/ai-ready-data/</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/automated-data-labeling</loc>
+    <loc>https://theconcaveai.com/resources/automated-data-labeling/</loc>
     <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/3d-lidar-data-readiness</loc>
+    <loc>https://theconcaveai.com/resources/3d-lidar-data-readiness/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/what-is-data-observability</loc>
+    <loc>https://theconcaveai.com/resources/what-is-data-observability/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/data-observability</loc>
+    <loc>https://theconcaveai.com/resources/data-observability/</loc>
     <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/data-lineage</loc>
+    <loc>https://theconcaveai.com/resources/data-lineage/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/data-curation</loc>
+    <loc>https://theconcaveai.com/resources/data-curation/</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/continuous-feedback-loops</loc>
+    <loc>https://theconcaveai.com/resources/continuous-feedback-loops/</loc>
     <lastmod>2026-07-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/data-transformation-first</loc>
+    <loc>https://theconcaveai.com/resources/data-transformation-first/</loc>
     <lastmod>2026-06-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/detect-and-fix-data-drift</loc>
+    <loc>https://theconcaveai.com/resources/detect-and-fix-data-drift/</loc>
     <lastmod>2026-06-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/multimodal-data-labeling</loc>
+    <loc>https://theconcaveai.com/resources/multimodal-data-labeling/</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://theconcaveai.com/resources/multimodal-data-versioning</loc>
+    <loc>https://theconcaveai.com/resources/multimodal-data-versioning/</loc>
     <lastmod>2026-06-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
@@ -207,7 +207,7 @@
 
   <!-- Pricing -->
   <url>
-    <loc>https://theconcaveai.com/pricing</loc>
+    <loc>https://theconcaveai.com/pricing/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -215,7 +215,7 @@
 
   <!-- Contact -->
   <url>
-    <loc>https://theconcaveai.com/contact</loc>
+    <loc>https://theconcaveai.com/contact/</loc>
     <lastmod>2026-08-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
